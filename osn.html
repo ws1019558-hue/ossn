@@ -1,0 +1,2606 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSN - Olimpiade Sains Nasional Tingkat Daerah</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #2E86AB;
+    --primary-dark: #1a6a8a;
+    --primary-light: #4da3c8;
+    --secondary: #1B3A4B;
+    --accent: #F7C948;
+    --accent2: #E84855;
+    --bg-main: #3a9abb;
+    --bg-card: rgba(255,255,255,0.15);
+    --bg-card-solid: #2a7fa0;
+    --white: #ffffff;
+    --dark: #0f2027;
+    --text-light: rgba(255,255,255,0.9);
+    --text-muted: rgba(255,255,255,0.65);
+    --sidebar-bg: #1B3A4B;
+    --sidebar-text: rgba(255,255,255,0.85);
+    --admin-bg: #3a9abb;
+    --success: #27AE60;
+    --warning: #F39C12;
+    --danger: #E74C3C;
+    --info: #2980B9;
+    --border-r: 12px;
+    --shadow: 0 4px 20px rgba(0,0,0,0.15);
+    --font: 'Plus Jakarta Sans', sans-serif;
+    --font2: 'Nunito', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: var(--font); background: var(--bg-main); color: var(--white); min-height: 100vh; }
+
+  /* ========== PAGES ========== */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ========== NAVBAR PUBLIC ========== */
+  .navbar {
+    background: rgba(30,70,95,0.95);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 72px;
+    position: sticky; top: 0; z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .navbar-brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+  .navbar-logo {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, #E84855, #2E86AB);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 800; color: white;
+    box-shadow: 0 4px 12px rgba(46,134,171,0.4);
+  }
+  .navbar-brand-text h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.5px; }
+  .navbar-brand-text span { font-size: 11px; color: var(--text-muted); letter-spacing: 0.5px; }
+  .navbar-nav { display: flex; align-items: center; gap: 4px; }
+  .nav-link {
+    padding: 8px 14px; border-radius: 8px; font-size: 14px; font-weight: 500;
+    color: var(--text-muted); cursor: pointer; transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .navbar-logo img {
+  height: 40px;
+  width: auto;
+  }
+  .nav-link:hover, .nav-link.active-nav { background: rgba(255,255,255,0.12); color: white; }
+  .navbar-actions { display: flex; gap: 10px; }
+  .btn-nav {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; border: none;
+    font-family: var(--font);
+  }
+  .btn-nav-peserta { background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); }
+  .btn-nav-peserta:hover { background: rgba(255,255,255,0.25); }
+  .btn-nav-admin { background: var(--accent); color: var(--dark); }
+  .btn-nav-admin:hover { background: #e5b730; }
+
+  /* ========== TICKER ========== */
+  .ticker-bar {
+    background: rgba(0,0,0,0.25); display: flex; align-items: center;
+    padding: 10px 2rem; gap: 16px; overflow: hidden;
+  }
+  .ticker-label {
+    background: var(--accent); color: var(--dark);
+    padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: 700;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .ticker-text { font-size: 13px; color: var(--text-light); flex: 1; }
+  .ticker-link { font-size: 13px; color: var(--accent); font-weight: 600; cursor: pointer; white-space: nowrap; }
+
+  .tingkat-daerah {
+  color: #007bff;
+  font-size: 26px;
+  font-weight: 600;
+  margin-top: 5px;
+  }
+  /* ========== HERO ========== */
+  .hero {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem; align-items: center;
+    padding: 5rem 3rem 4rem;
+    max-width: 1300px; margin: 0 auto;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 16px; border-radius: 30px; font-size: 12px; font-weight: 600;
+    margin-bottom: 20px; color: var(--accent);
+  }
+  .hero h1 {
+    font-size: 3rem; font-weight: 800; line-height: 1.15;
+    letter-spacing: -1px; margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p { font-size: 16px; line-height: 1.7; color: var(--text-muted); margin-bottom: 32px; max-width: 480px; }
+  .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px; border-radius: 10px; font-size: 15px; font-weight: 700;
+    cursor: pointer; transition: all 0.2s; border: none; font-family: var(--font);
+    background: var(--white); color: var(--primary-dark);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px; border-radius: 10px; font-size: 15px; font-weight: 700;
+    cursor: pointer; transition: all 0.2s; font-family: var(--font);
+    background: rgba(255,255,255,0.15); color: white;
+    border: 1.5px solid rgba(255,255,255,0.35);
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.25); transform: translateY(-2px); }
+  .hero-img {
+    border-radius: 16px; overflow: hidden;
+    background: rgba(0,0,0,0.2);
+    aspect-ratio: 16/10; position: relative;
+  }
+  .hero-img-placeholder {
+    width: 100%; height: 100%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 12px;
+    background: linear-gradient(135deg, rgba(30,70,95,0.8), rgba(46,134,171,0.6));
+    font-size: 64px;
+  }
+  .hero-img-placeholder p { font-size: 14px; color: var(--text-muted); }
+
+  /* ========== SECTION TITLES ========== */
+  .section { padding: 5rem 3rem; max-width: 1300px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 3rem; }
+  .section-tag {
+    display: inline-block; background: rgba(247,201,72,0.2); color: var(--accent);
+    padding: 6px 18px; border-radius: 30px; font-size: 12px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px;
+  }
+  .section-header h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; }
+  .section-header p { font-size: 16px; color: var(--text-muted); max-width: 560px; margin: 0 auto; }
+
+  /* ========== STATS ========== */
+  .stats-bar {
+    background: rgba(0,0,0,0.2); border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    max-width: 1300px; margin: 0 auto;
+  }
+  .stat-item {
+    padding: 2rem; text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item h3 { font-size: 2.2rem; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+  .stat-item p { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+
+  /* ========== BIDANG LOMBA CARDS ========== */
+  .bidang-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.2rem;
+  }
+  .bidang-card {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px; padding: 2rem 1.5rem; text-align: center;
+    cursor: pointer; transition: all 0.25s;
+  }
+  .bidang-card:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+  }
+  .bidang-icon {
+    width: 64px; height: 64px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; margin: 0 auto 16px; color: white;
+  }
+  .bidang-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .bidang-card p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+  /* ========== ABOUT SECTION ========== */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+  }
+  .about-content h2 { font-size: 2rem; font-weight: 800; margin-bottom: 16px; }
+  .about-content p { font-size: 15px; color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; }
+  .about-feature {
+    display: flex; align-items: flex-start; gap: 14px;
+    background: rgba(255,255,255,0.1); border-radius: 12px; padding: 16px;
+    margin-bottom: 12px;
+  }
+  .about-feature-icon {
+    width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+    background: var(--accent); color: var(--dark);
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .about-feature-text h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .about-feature-text p { font-size: 13px; color: var(--text-muted); }
+  .about-visual {
+    background: rgba(0,0,0,0.2); border-radius: 16px; padding: 2rem;
+  }
+  .timeline-item { display: flex; gap: 16px; margin-bottom: 20px; }
+  .timeline-dot {
+    width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+    background: var(--accent); color: var(--dark);
+    display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px;
+  }
+  .timeline-content h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .timeline-content p { font-size: 13px; color: var(--text-muted); }
+
+  /* ========== JADWAL ========== */
+  .jadwal-container { display: grid; grid-template-columns: 250px 1fr; gap: 2rem; }
+  .jadwal-menu { background: rgba(0,0,0,0.2); border-radius: 16px; padding: 1rem; }
+  .jadwal-menu-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 16px; border-radius: 10px; cursor: pointer;
+    font-size: 14px; font-weight: 500; margin-bottom: 4px;
+    transition: all 0.2s;
+  }
+  .jadwal-menu-item:hover { background: rgba(255,255,255,0.1); }
+  .jadwal-menu-item.active { background: rgba(255,255,255,0.15); font-weight: 700; }
+  .jadwal-menu-item span { font-size: 18px; }
+  .jadwal-table { background: rgba(0,0,0,0.15); border-radius: 16px; overflow: hidden; }
+  .jadwal-table-header {
+    display: grid; grid-template-columns: 60px 1fr 200px;
+    background: rgba(30,70,95,0.8); padding: 16px 24px;
+    font-weight: 700; font-size: 14px;
+  }
+  .jadwal-row {
+    display: grid; grid-template-columns: 60px 1fr 200px;
+    padding: 20px 24px; border-bottom: 1px solid rgba(255,255,255,0.08);
+    align-items: center;
+  }
+  .jadwal-row:last-child { border-bottom: none; }
+  .jadwal-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--accent); color: var(--dark);
+    display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;
+  }
+  .jadwal-kegiatan { display: flex; align-items: center; gap: 12px; }
+  .jadwal-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+  }
+  .jadwal-kegiatan h4 { font-size: 15px; font-weight: 600; }
+  .jadwal-date { font-size: 13px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
+
+  /* ========== PANDUAN ========== */
+  .panduan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .panduan-card {
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px; padding: 2rem; transition: all 0.25s;
+  }
+  .panduan-card:hover { background: rgba(255,255,255,0.18); transform: translateY(-3px); }
+  .panduan-card-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center; font-size: 24px;
+    margin-bottom: 16px;
+  }
+  .panduan-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+  .panduan-card p { font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px; }
+  .panduan-steps { list-style: none; }
+  .panduan-steps li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 13px; color: var(--text-muted); margin-bottom: 8px;
+  }
+  .step-num {
+    width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+    background: var(--accent); color: var(--dark);
+    display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700;
+  }
+
+  /* ========== PENGUMUMAN ========== */
+  .pengumuman-list { display: flex; flex-direction: column; gap: 1rem; }
+  .pengumuman-item {
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 14px; padding: 1.5rem 2rem; display: flex; align-items: center;
+    gap: 1.5rem; cursor: pointer; transition: all 0.2s;
+  }
+  .pengumuman-item:hover { background: rgba(255,255,255,0.2); transform: translateX(4px); }
+  .pengumuman-badge {
+    padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .badge-new { background: #E84855; color: white; }
+  .badge-info { background: var(--accent); color: var(--dark); }
+  .badge-general { background: rgba(255,255,255,0.2); color: white; }
+  .pengumuman-icon {
+    width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+    background: rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  .pengumuman-content { flex: 1; }
+  .pengumuman-content h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .pengumuman-content p { font-size: 13px; color: var(--text-muted); }
+  .pengumuman-date { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+
+  /* ========== KONTAK ========== */
+  .kontak-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .kontak-info h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 1.5rem; }
+  .kontak-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    margin-bottom: 1.5rem;
+  }
+  .kontak-icon {
+    width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+    background: rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  .kontak-item h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .kontak-item p { font-size: 14px; color: var(--text-muted); }
+  .kontak-form { background: rgba(0,0,0,0.2); border-radius: 16px; padding: 2rem; }
+  .kontak-form h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 1.5rem; }
+  .form-group { margin-bottom: 1rem; }
+  .form-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-light); }
+  .form-control {
+    width: 100%; padding: 12px 16px; border-radius: 10px;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+    color: white; font-size: 14px; font-family: var(--font);
+    transition: all 0.2s; outline: none;
+  }
+  .form-control::placeholder { color: rgba(255,255,255,0.4); }
+  .form-control:focus { border-color: var(--accent); background: rgba(255,255,255,0.18); }
+  textarea.form-control { resize: vertical; min-height: 120px; }
+  .btn-submit {
+    width: 100%; padding: 14px; border-radius: 10px; border: none;
+    background: var(--accent); color: var(--dark); font-size: 15px; font-weight: 700;
+    cursor: pointer; transition: all 0.2s; font-family: var(--font);
+  }
+  .btn-submit:hover { background: #e5b730; transform: translateY(-2px); }
+
+  /* ========== LOGIN ========== */
+  .login-page {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, #1B3A4B 0%, #2E86AB 50%, #3a9abb 100%);
+  }
+  .login-card {
+    background: white; border-radius: 24px; padding: 3rem 2.5rem;
+    width: 100%; max-width: 440px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.3);
+    position: relative; overflow: hidden;
+  }
+  .login-wave {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 180px;
+    background: linear-gradient(135deg, rgba(46,134,171,0.08), rgba(247,201,72,0.06));
+    border-radius: 60% 60% 0 0;
+    pointer-events: none;
+  }
+  .login-card h2 { font-size: 1.8rem; font-weight: 800; color: #3b2e8a; text-align: center; margin-bottom: 6px; }
+  .login-card p { font-size: 14px; color: #888; text-align: center; margin-bottom: 2rem; }
+  .login-form-group { margin-bottom: 1rem; position: relative; }
+  .login-icon {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    font-size: 18px; color: #aaa;
+  }
+  .login-input {
+    width: 100%; padding: 12px 16px 12px 42px;
+    border: none; border-bottom: 2px solid #e0e0e0;
+    font-size: 14px; font-family: var(--font); outline: none;
+    transition: all 0.2s; background: transparent; color: #333;
+    border-radius: 0;
+  }
+  .login-input:focus { border-bottom-color: #3b2e8a; }
+  .login-extras { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+  .login-check { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #666; cursor: pointer; }
+  .login-forgot { font-size: 13px; color: #3b2e8a; font-weight: 600; cursor: pointer; text-decoration: none; }
+  .btn-login {
+    width: 100%; padding: 14px; border-radius: 10px; border: none;
+    background: #1e1b3a; color: white; font-size: 15px; font-weight: 700;
+    cursor: pointer; font-family: var(--font); transition: all 0.2s;
+  }
+  .btn-login:hover { background: #3b2e8a; transform: translateY(-2px); }
+  .login-alt { text-align: center; margin-top: 1.5rem; }
+  .login-alt a { color: #3b2e8a; font-weight: 600; font-size: 14px; cursor: pointer; text-decoration: underline; }
+
+  /* ========== REGISTER ========== */
+  .register-page {
+    background: linear-gradient(135deg, #1B3A4B 0%, #2E86AB 60%, #3a9abb 100%);
+    min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+  }
+  .register-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 4rem 3rem; color: white;
+  }
+  .register-left h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 8px; }
+  .register-left p { font-size: 15px; color: rgba(255,255,255,0.75); margin-bottom: 2rem; }
+  .register-right { background: white; padding: 3rem 2.5rem; overflow-y: auto; }
+  .reg-steps-bar { display: flex; align-items: center; margin-bottom: 2rem; }
+  .reg-step {
+    display: flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: #e0e0e0; color: #999; font-size: 13px; font-weight: 700;
+    transition: all 0.3s;
+  }
+  .reg-step.done { background: var(--success); color: white; }
+  .reg-step.current { background: #1e1b3a; color: white; }
+  .reg-step-line { flex: 1; height: 2px; background: #e0e0e0; }
+  .reg-section-title { font-size: 14px; font-weight: 700; color: #1e1b3a; margin: 1.5rem 0 1rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .reg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .reg-form-group { margin-bottom: 1rem; }
+  .reg-label { display: block; font-size: 13px; font-weight: 600; color: #555; margin-bottom: 6px; }
+  .reg-input {
+    width: 100%; padding: 10px 14px; border-radius: 8px;
+    border: 1.5px solid #e0e0e0; font-size: 14px; font-family: var(--font);
+    outline: none; transition: all 0.2s; color: #333;
+  }
+  .reg-input:focus { border-color: #1e1b3a; }
+  select.reg-input { cursor: pointer; }
+  .bidang-options { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px; }
+  .bidang-opt {
+    padding: 10px 14px; border-radius: 8px; border: 1.5px solid #e0e0e0;
+    font-size: 13px; font-weight: 500; cursor: pointer; text-align: center;
+    transition: all 0.2s; color: #555;
+  }
+  .bidang-opt.selected { border-color: #1e1b3a; background: #f0f0f8; color: #1e1b3a; }
+  .upload-box {
+    border: 2px dashed #e0e0e0; border-radius: 10px; padding: 1.5rem;
+    text-align: center; cursor: pointer; transition: all 0.2s;
+  }
+  .upload-box:hover { border-color: #1e1b3a; background: #f8f8ff; }
+  .upload-box .upload-icon { font-size: 28px; margin-bottom: 8px; }
+  .upload-box p { font-size: 13px; color: #888; }
+  .upload-box small { font-size: 11px; color: #aaa; }
+  .upload-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+  .reg-confirm { display: flex; align-items: flex-start; gap: 10px; margin: 1rem 0; }
+  .reg-confirm input { margin-top: 3px; }
+  .reg-confirm label { font-size: 13px; color: #555; }
+  .reg-buttons { display: flex; gap: 10px; margin-top: 1.5rem; }
+  .btn-reg-back {
+    padding: 12px 24px; border-radius: 10px; border: 1.5px solid #ddd;
+    background: white; color: #555; font-size: 14px; font-weight: 600;
+    cursor: pointer; font-family: var(--font);
+  }
+  .btn-reg-next {
+    flex: 1; padding: 12px 24px; border-radius: 10px; border: none;
+    background: #1e1b3a; color: white; font-size: 14px; font-weight: 700;
+    cursor: pointer; font-family: var(--font); transition: all 0.2s;
+  }
+  .btn-reg-next:hover { background: #3b2e8a; }
+
+  /* ========== ADMIN LAYOUT ========== */
+  .admin-layout { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+  .sidebar {
+    background: var(--sidebar-bg); color: var(--sidebar-text);
+    display: flex; flex-direction: column;
+    position: sticky; top: 0; height: 100vh;
+  }
+  .sidebar-brand {
+    display: flex; align-items: center; gap: 12px;
+    padding: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .sidebar-logo {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: linear-gradient(135deg, #E84855, #2E86AB);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 800; color: white;
+  }
+  .sidebar-brand-text .s-title { font-size: 16px; font-weight: 800; color: white; }
+  .sidebar-brand-text .s-sub { font-size: 11px; color: rgba(255,255,255,0.5); font-style: italic; }
+  .sidebar-nav { flex: 1; padding: 1rem 0.75rem; overflow-y: auto; }
+  .sidebar-link {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 14px; border-radius: 10px; font-size: 14px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s; margin-bottom: 3px; color: rgba(255,255,255,0.7);
+  }
+  .sidebar-link:hover { background: rgba(255,255,255,0.1); color: white; }
+  .sidebar-link.active { background: rgba(255,255,255,0.15); color: white; font-weight: 700; }
+  .sidebar-link .s-icon { font-size: 20px; }
+  .sidebar-logout {
+    padding: 1rem; border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .admin-main { background: #f0f4f8; overflow-y: auto; }
+  .admin-topbar {
+    background: white; padding: 0 2rem; height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid #e8e8e8; position: sticky; top: 0; z-index: 50;
+  }
+  .admin-topbar h1 { font-size: 20px; font-weight: 800; color: #1e1b3a; }
+  .admin-topbar p { font-size: 13px; color: #888; }
+  .topbar-actions { display: flex; align-items: center; gap: 16px; }
+  .topbar-bell {
+    width: 38px; height: 38px; border-radius: 10px; border: 1px solid #e8e8e8;
+    display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer;
+    background: white; transition: all 0.2s;
+  }
+  .topbar-bell:hover { background: #f5f5f5; }
+  .topbar-user {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 10px; border: 1px solid #e8e8e8;
+    cursor: pointer; font-size: 14px; font-weight: 600; color: #333;
+    background: white;
+  }
+  .topbar-user-avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: linear-gradient(135deg, #2E86AB, #1B3A4B);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: white; font-weight: 700;
+  }
+  .admin-content { padding: 2rem; }
+
+  /* ========== ADMIN DASHBOARD ========== */
+  .admin-stat-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-bottom: 2rem; }
+  .admin-stat-card {
+    background: white; border-radius: 14px; padding: 1.5rem;
+    display: flex; align-items: center; gap: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .admin-stat-icon {
+    width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 24px;
+  }
+  .admin-stat-card h3 { font-size: 24px; font-weight: 800; color: #1e1b3a; }
+  .admin-stat-card p { font-size: 13px; color: #888; margin-top: 2px; }
+  .admin-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 1.5rem; }
+  .admin-card {
+    background: white; border-radius: 14px; padding: 1.5rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .admin-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; }
+  .admin-card-title { font-size: 15px; font-weight: 700; color: #1e1b3a; }
+  .admin-card-link { font-size: 12px; color: var(--primary); cursor: pointer; font-weight: 600; }
+  .recent-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid #f0f0f0;
+  }
+  .recent-item:last-child { border-bottom: none; }
+  .recent-avatar {
+    width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, #2E86AB, #1B3A4B);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; color: white; font-weight: 700;
+  }
+  .recent-info { flex: 1; }
+  .recent-info h4 { font-size: 13px; font-weight: 700; color: #333; }
+  .recent-info p { font-size: 12px; color: #888; }
+  .recent-date { font-size: 12px; color: #aaa; }
+  .ujian-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px; border-radius: 10px; background: #f8f9fa;
+    margin-bottom: 8px;
+  }
+  .ujian-item-icon {
+    width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .ujian-item-info { flex: 1; }
+  .ujian-item-info h4 { font-size: 13px; font-weight: 700; color: #333; }
+  .ujian-item-info p { font-size: 11px; color: #888; }
+  .badge-level {
+    padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;
+  }
+  .badge-provinsi { background: #e8f4fd; color: #2980B9; }
+
+  /* Donut chart mock */
+  .donut-chart-wrap { position: relative; display: flex; justify-content: center; margin: 1rem 0; }
+  .donut-legend { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+  .donut-legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #555; }
+  .donut-legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ========== ADMIN TABLE ========== */
+  .admin-table-card {
+    background: white; border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06); overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+  .admin-table-header {
+    padding: 1.5rem 2rem; border-bottom: 1px solid #f0f0f0;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .admin-table-title { font-size: 18px; font-weight: 800; color: #1e1b3a; }
+  .admin-table-sub { font-size: 13px; color: #888; }
+  .stat-mini-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; padding: 1.5rem 2rem; border-bottom: 1px solid #f0f0f0; }
+  .stat-mini-card {
+    background: #f8f9fa; border-radius: 10px; padding: 1rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .stat-mini-icon { font-size: 20px; }
+  .stat-mini-card h3 { font-size: 20px; font-weight: 800; color: #1e1b3a; }
+  .stat-mini-card p { font-size: 12px; color: #888; }
+  .table-search { padding: 1rem 2rem; display: flex; align-items: center; gap: 10px; }
+  .table-search input {
+    flex: 1; padding: 10px 16px; border-radius: 10px; border: 1.5px solid #e0e0e0;
+    font-size: 14px; font-family: var(--font); outline: none;
+    transition: border-color 0.2s;
+  }
+  .table-search input:focus { border-color: var(--primary); }
+  .btn-search {
+    padding: 10px 20px; border-radius: 10px; border: none;
+    background: var(--primary); color: white; font-size: 14px; font-weight: 600;
+    cursor: pointer; font-family: var(--font);
+  }
+  table.data-table { width: 100%; border-collapse: collapse; }
+  table.data-table th {
+    background: #1e1b3a; color: white; padding: 14px 20px;
+    font-size: 13px; font-weight: 700; text-align: left;
+  }
+  table.data-table td { padding: 14px 20px; font-size: 14px; color: #333; border-bottom: 1px solid #f0f0f0; }
+  table.data-table tr:last-child td { border-bottom: none; }
+  table.data-table tr:hover td { background: #f8f9fa; }
+  .status-badge {
+    display: inline-flex; padding: 4px 12px; border-radius: 20px;
+    font-size: 12px; font-weight: 700;
+  }
+  .status-verified { background: #e8f8ef; color: #27AE60; }
+  .status-waiting { background: #fff8e1; color: #F39C12; }
+  .status-rejected { background: #fdeaea; color: #E74C3C; }
+  .status-aktif { background: #e8f8ef; color: #27AE60; }
+  .status-nonaktif { background: #fdeaea; color: #E74C3C; }
+  .status-lunas { background: #e8f8ef; color: #27AE60; }
+  .status-belumlunas { background: #fff8e1; color: #F39C12; }
+  .status-gagal { background: #fdeaea; color: #E74C3C; }
+  .table-actions { display: flex; gap: 6px; }
+  .btn-icon {
+    width: 32px; height: 32px; border-radius: 8px; border: none;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; cursor: pointer; transition: all 0.15s;
+  }
+  .btn-view { background: #e8f4fd; color: #2980B9; }
+  .btn-edit { background: #e8f8ef; color: #27AE60; }
+  .btn-del { background: #fdeaea; color: #E74C3C; }
+  .btn-icon:hover { opacity: 0.8; }
+  .table-pagination {
+    padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid #f0f0f0; font-size: 13px; color: #888;
+  }
+  .pagination { display: flex; gap: 4px; }
+  .page-btn {
+    width: 32px; height: 32px; border-radius: 8px; border: 1px solid #e0e0e0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; cursor: pointer; background: white; color: #555;
+    transition: all 0.2s;
+  }
+  .page-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+  .page-btn:hover:not(.active) { background: #f0f0f0; }
+
+  /* Verification tabs */
+  .verif-tabs { display: flex; gap: 4px; padding: 1rem 2rem; border-bottom: 1px solid #f0f0f0; }
+  .verif-tab {
+    padding: 8px 20px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; color: #888; background: transparent;
+    border: none; font-family: var(--font);
+  }
+  .verif-tab.active { background: #1e1b3a; color: white; }
+
+  /* ========== PESERTA DASHBOARD ========== */
+  .peserta-layout { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+  .peserta-sidebar { background: #1B3A4B; color: rgba(255,255,255,0.85); display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; }
+  .peserta-sidebar .sidebar-brand-text .s-sub { color: rgba(255,255,255,0.4); }
+  .peserta-main { background: #f0f4f8; overflow-y: auto; }
+
+  /* ========== UJIAN PAGE ========== */
+  .ujian-grid { display: grid; grid-template-columns: 1fr 280px; gap: 1.5rem; }
+  .ujian-cards { display: flex; flex-direction: column; gap: 1rem; }
+  .ujian-card {
+    background: white; border-radius: 14px; padding: 1.5rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06); display: flex; align-items: center; gap: 16px;
+  }
+  .ujian-card-icon {
+    width: 54px; height: 54px; border-radius: 14px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 26px;
+  }
+  .ujian-card-info { flex: 1; }
+  .ujian-card-info h3 { font-size: 16px; font-weight: 700; color: #1e1b3a; margin-bottom: 4px; }
+  .ujian-card-info .ujian-level { font-size: 12px; color: #888; margin-bottom: 8px; }
+  .ujian-card-info .ujian-meta { display: flex; gap: 16px; font-size: 13px; color: #666; }
+  .btn-mulai {
+    padding: 10px 20px; border-radius: 10px; border: none;
+    background: #1e1b3a; color: white; font-size: 13px; font-weight: 700;
+    cursor: pointer; font-family: var(--font); white-space: nowrap;
+  }
+  .btn-detail {
+    padding: 10px 20px; border-radius: 10px; border: 1.5px solid #e0e0e0;
+    background: white; color: #555; font-size: 13px; font-weight: 600;
+    cursor: pointer; font-family: var(--font); white-space: nowrap;
+  }
+  .announce-side {
+    background: white; border-radius: 14px; padding: 1.5rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .announce-side h3 { font-size: 15px; font-weight: 700; color: #1e1b3a; margin-bottom: 1rem; }
+  .announce-mini-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 0; border-bottom: 1px solid #f0f0f0;
+  }
+  .announce-mini-item:last-child { border-bottom: none; }
+  .announce-mini-icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+  .announce-mini-item h4 { font-size: 13px; font-weight: 600; color: #333; margin-bottom: 2px; }
+  .announce-mini-item p { font-size: 11px; color: #aaa; }
+  .see-all { display: block; text-align: center; margin-top: 12px; font-size: 13px; color: var(--primary); cursor: pointer; font-weight: 600; }
+
+  /* ========== SOAL UJIAN ========== */
+  .soal-page { display: none; min-height: 100vh; background: #f0f4f8; }
+  .soal-page.active { display: block; }
+  .soal-header {
+    background: #1e1b3a; color: white; padding: 0 2rem; height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .soal-header-left h2 { font-size: 14px; font-weight: 500; opacity: 0.7; }
+  .soal-header-left h3 { font-size: 16px; font-weight: 700; }
+  .timer {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 10px;
+  }
+  .timer-display { font-size: 22px; font-weight: 800; font-family: monospace; }
+  .timer-labels { display: flex; gap: 20px; font-size: 10px; opacity: 0.6; text-align: center; margin-top: 2px; }
+  .soal-body { display: grid; grid-template-columns: 1fr 280px; gap: 0; height: calc(100vh - 64px); }
+  .soal-main { padding: 2rem; overflow-y: auto; }
+  .soal-card { background: white; border-radius: 14px; padding: 2rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .soal-num { font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; }
+  .soal-question { font-size: 15px; color: #333; margin-bottom: 1.5rem; line-height: 1.6; }
+  .soal-figure { background: #f8f9fa; border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; display: flex; justify-content: center; }
+  .soal-options { display: flex; flex-direction: column; gap: 10px; }
+  .soal-option {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 18px; border-radius: 10px; border: 2px solid #e0e0e0;
+    cursor: pointer; transition: all 0.15s; font-size: 14px; color: #333;
+  }
+  .soal-option:hover { border-color: var(--primary); background: #f0f7ff; }
+  .soal-option.selected { border-color: var(--primary); background: #e8f4fd; }
+  .soal-radio {
+    width: 20px; height: 20px; border-radius: 50%; border: 2px solid #ccc;
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .soal-option.selected .soal-radio { border-color: var(--primary); background: var(--primary); }
+  .soal-option.selected .soal-radio::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: white; }
+  .soal-nav { display: flex; justify-content: space-between; margin-top: 1.5rem; }
+  .btn-prev, .btn-next {
+    padding: 10px 24px; border-radius: 10px; font-size: 14px; font-weight: 700;
+    cursor: pointer; font-family: var(--font); transition: all 0.2s;
+  }
+  .btn-prev { border: 1.5px solid #e0e0e0; background: white; color: #555; }
+  .btn-next { border: none; background: #1e1b3a; color: white; }
+  .soal-sidebar { background: white; border-left: 1px solid #e8e8e8; padding: 1.5rem; overflow-y: auto; }
+  .soal-sidebar h3 { font-size: 14px; font-weight: 700; color: #1e1b3a; margin-bottom: 12px; }
+  .soal-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; font-size: 12px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-box { width: 20px; height: 20px; border-radius: 4px; }
+  .legend-answered { background: #1e1b3a; }
+  .legend-marked { background: var(--warning); }
+  .legend-unanswered { background: #e0e0e0; }
+  .soal-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 6px; margin-bottom: 1.5rem; }
+  .soal-btn {
+    width: 100%; aspect-ratio: 1; border-radius: 8px; border: none;
+    font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.15s;
+    display: flex; align-items: center; justify-content: center;
+    background: #f0f0f0; color: #555;
+  }
+  .soal-btn.answered { background: #1e1b3a; color: white; }
+  .soal-btn.current { background: var(--primary); color: white; }
+  .soal-btn.marked { background: var(--warning); color: white; }
+  .soal-info { background: #f8f9fa; border-radius: 10px; padding: 1rem; font-size: 13px; color: #555; }
+  .soal-info-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .soal-info-row:last-child { margin-bottom: 0; }
+  .soal-info strong { color: #1e1b3a; }
+  .btn-kumpulkan {
+    width: 100%; padding: 12px; border-radius: 10px; border: none;
+    background: #E84855; color: white; font-size: 14px; font-weight: 700;
+    cursor: pointer; font-family: var(--font); margin-top: 1rem;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-kumpulkan:hover { background: #d03844; }
+
+  /* ========== HASIL UJIAN ========== */
+  .hasil-card {
+    background: white; border-radius: 14px; padding: 2rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .hasil-score-wrap { display: flex; align-items: center; gap: 2rem; margin-bottom: 2rem; }
+  .hasil-medal { font-size: 64px; }
+  .hasil-score { font-size: 56px; font-weight: 800; color: #1e1b3a; }
+  .hasil-score span { font-size: 24px; color: #aaa; }
+  .hasil-praise { font-size: 14px; color: #888; }
+  .hasil-info-box { background: #f8f9fa; border-radius: 10px; padding: 1.2rem; }
+  .hasil-info-row { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px solid #eee; }
+  .hasil-info-row:last-child { border-bottom: none; }
+  .hasil-info-row span { color: #888; }
+  .hasil-info-row strong { color: #333; }
+  .hasil-summary-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin: 1.5rem 0; }
+  .hasil-summary-card { background: #f8f9fa; border-radius: 10px; padding: 1rem; text-align: center; }
+  .hasil-summary-card .hs-icon { font-size: 24px; margin-bottom: 6px; }
+  .hasil-summary-card h3 { font-size: 22px; font-weight: 800; color: #1e1b3a; }
+  .hasil-summary-card p { font-size: 12px; color: #888; }
+  .hasil-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+  .percentile-bar-wrap { position: relative; height: 8px; background: #e0e0e0; border-radius: 4px; margin: 1rem 0; }
+  .percentile-bar { height: 100%; background: linear-gradient(90deg, #2E86AB, #1B3A4B); border-radius: 4px; }
+  .percentile-dot { position: absolute; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; border-radius: 50%; background: var(--primary); border: 2px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+  .hasil-actions { display: flex; gap: 12px; }
+  .btn-pembahasan {
+    flex: 1; padding: 12px; border-radius: 10px; border: 1.5px solid #e0e0e0;
+    background: white; color: #555; font-size: 14px; font-weight: 600; cursor: pointer; font-family: var(--font);
+  }
+  .btn-dashboard-back {
+    flex: 1; padding: 12px; border-radius: 10px; border: none;
+    background: #1e1b3a; color: white; font-size: 14px; font-weight: 700; cursor: pointer; font-family: var(--font);
+  }
+  .btn-sertifikat {
+    padding: 8px 18px; border-radius: 8px; border: none;
+    background: var(--primary); color: white; font-size: 13px; font-weight: 700; cursor: pointer; font-family: var(--font);
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  /* ========== PROFIL PESERTA ========== */
+  .profil-card { background: white; border-radius: 14px; padding: 2rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .profil-header { display: flex; gap: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f0f0f0; margin-bottom: 1.5rem; }
+  .profil-avatar-wrap { position: relative; flex-shrink: 0; }
+  .profil-avatar {
+    width: 90px; height: 90px; border-radius: 50%;
+    background: linear-gradient(135deg, #6c63ff, #2E86AB);
+    display: flex; align-items: center; justify-content: center; font-size: 40px;
+    overflow: hidden;
+  }
+  .profil-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .edit-foto {
+    margin-top: 8px; padding: 6px 14px; border-radius: 8px;
+    border: 1px solid #e0e0e0; background: white; font-size: 12px; cursor: pointer;
+    font-family: var(--font); color: #555; display: block; text-align: center;
+  }
+  .profil-data { flex: 1; }
+  .profil-data-row { display: flex; gap: 2rem; }
+  .profil-data-item { flex: 1; margin-bottom: 12px; }
+  .profil-data-item label { font-size: 12px; color: #888; display: block; margin-bottom: 3px; }
+  .profil-data-item p { font-size: 14px; font-weight: 600; color: #333; display: flex; align-items: center; gap: 6px; }
+  .verified-badge { font-size: 10px; background: #e8f8ef; color: #27AE60; padding: 2px 8px; border-radius: 10px; font-weight: 700; }
+  .riwayat-wrap { border-radius: 10px; border: 1px solid #f0f0f0; overflow: hidden; }
+  .riwayat-item { padding: 14px 16px; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center; }
+  .riwayat-item:last-child { border-bottom: none; }
+  .riwayat-info h4 { font-size: 14px; font-weight: 700; color: #1e1b3a; }
+  .riwayat-info p { font-size: 12px; color: #888; }
+  .riwayat-badge-done { background: #e8f8ef; color: #27AE60; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+  .profil-setting-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+  .profil-setting-item {
+    border: 1px solid #e0e0e0; border-radius: 12px; padding: 16px;
+    display: flex; align-items: center; gap: 14px; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .profil-setting-item:hover { border-color: var(--primary); background: #f0f7ff; }
+  .profil-setting-icon { font-size: 22px; width: 40px; height: 40px; background: #f0f0f0; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+  .profil-setting-item h4 { font-size: 14px; font-weight: 700; color: #1e1b3a; }
+  .profil-setting-item p { font-size: 12px; color: #888; }
+
+  /* ========== LAPORAN ========== */
+  .laporan-filters {
+    background: white; border-radius: 14px; padding: 1.5rem 2rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .laporan-input {
+    padding: 10px 14px; border-radius: 8px; border: 1.5px solid #e0e0e0;
+    font-size: 14px; font-family: var(--font); outline: none; color: #333;
+    transition: border-color 0.2s;
+  }
+  .laporan-input:focus { border-color: var(--primary); }
+  .btn-tampil {
+    padding: 10px 20px; border-radius: 8px; border: none;
+    background: #1e1b3a; color: white; font-size: 14px; font-weight: 700;
+    cursor: pointer; font-family: var(--font);
+  }
+  .btn-export-pdf {
+    padding: 10px 20px; border-radius: 8px; border: none;
+    background: #E74C3C; color: white; font-size: 14px; font-weight: 700;
+    cursor: pointer; font-family: var(--font);
+  }
+  .btn-export-excel {
+    padding: 10px 20px; border-radius: 8px; border: none;
+    background: #27AE60; color: white; font-size: 14px; font-weight: 700;
+    cursor: pointer; font-family: var(--font);
+  }
+  .laporan-content { display: grid; grid-template-columns: 240px 1fr; gap: 1.5rem; }
+  .laporan-menu { background: white; border-radius: 14px; padding: 1rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); height: fit-content; }
+  .laporan-menu-item {
+    padding: 12px 14px; border-radius: 8px; font-size: 14px; font-weight: 500;
+    cursor: pointer; color: #555; transition: all 0.2s; margin-bottom: 2px;
+  }
+  .laporan-menu-item:hover { background: #f0f0f0; }
+  .laporan-menu-item.active { background: #1e1b3a; color: white; font-weight: 700; }
+  .laporan-result { background: white; border-radius: 14px; padding: 2rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .laporan-summary-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-bottom: 2rem; }
+  .laporan-summary-card { background: #f8f9fa; border-radius: 10px; padding: 1rem; text-align: center; }
+  .laporan-summary-card h3 { font-size: 28px; font-weight: 800; margin-bottom: 4px; }
+  .laporan-summary-card p { font-size: 12px; color: #888; }
+  .chart-area {
+    background: #f8f9fa; border-radius: 10px; height: 240px; position: relative;
+    display: flex; align-items: flex-end; padding: 1.5rem 1rem 1rem; overflow: hidden;
+  }
+  .chart-line-svg { position: absolute; bottom: 0; left: 0; right: 0; top: 0; }
+  .chart-dates { display: flex; justify-content: space-between; position: absolute; bottom: 8px; left: 16px; right: 16px; font-size: 11px; color: #aaa; }
+
+  /* ========== STATISTIK ========== */
+  .statistik-grid { display: grid; grid-template-columns: 1fr 260px; gap: 1.5rem; }
+  .statistik-card { background: white; border-radius: 14px; padding: 2rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .statistik-card h2 { font-size: 18px; font-weight: 800; color: #1e1b3a; margin-bottom: 4px; }
+  .statistik-card p { font-size: 13px; color: #888; margin-bottom: 2rem; }
+  .mapel-list { display: flex; flex-direction: column; gap: 14px; }
+  .mapel-row { display: flex; align-items: center; gap: 12px; }
+  .mapel-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .mapel-name { font-size: 14px; color: #555; flex: 1; }
+  .mapel-bar-wrap { width: 200px; height: 8px; background: #f0f0f0; border-radius: 4px; overflow: hidden; }
+  .mapel-bar { height: 100%; border-radius: 4px; }
+  .mapel-count { font-size: 13px; font-weight: 700; color: #1e1b3a; min-width: 50px; text-align: right; }
+  .stat-other-card { background: white; border-radius: 14px; padding: 1.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); height: fit-content; }
+  .stat-other-card h3 { font-size: 16px; font-weight: 700; color: #1e1b3a; margin-bottom: 1.2rem; }
+  .stat-other-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+  .stat-other-row:last-child { border-bottom: none; }
+  .stat-other-row span { color: #888; }
+  .stat-other-row strong { color: #1e1b3a; font-weight: 700; }
+  .growth-card { background: white; border-radius: 14px; padding: 1.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); margin-top: 1rem; }
+  .growth-num { font-size: 36px; font-weight: 800; color: #27AE60; }
+  .growth-num::before { content: '↑ '; }
+  .growth-desc { font-size: 13px; color: #888; }
+
+  /* ========== PENGUMUMAN ADMIN ========== */
+  .pengumuman-admin-table table { table-layout: fixed; }
+  .toggle-btn { position: relative; width: 44px; height: 24px; }
+  .toggle-btn input { opacity: 0; width: 0; height: 0; }
+  .toggle-slider {
+    position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+    background: #ccc; border-radius: 34px; transition: 0.3s;
+  }
+  .toggle-slider::before {
+    content: ''; position: absolute; width: 18px; height: 18px; border-radius: 50%;
+    background: white; left: 3px; bottom: 3px; transition: 0.3s;
+  }
+  input:checked + .toggle-slider { background: var(--success); }
+  input:checked + .toggle-slider::before { transform: translateX(20px); }
+  .btn-create {
+    padding: 10px 20px; border-radius: 10px; border: none;
+    background: var(--primary); color: white; font-size: 14px; font-weight: 700;
+    cursor: pointer; font-family: var(--font); display: flex; align-items: center; gap: 8px;
+  }
+
+  /* ========== PENGATURAN ========== */
+  .pengaturan-layout { display: grid; grid-template-columns: 220px 1fr; gap: 1.5rem; }
+  .pengaturan-menu { background: white; border-radius: 14px; padding: 1rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); height: fit-content; }
+  .pengaturan-menu-item {
+    padding: 12px 14px; border-radius: 8px; font-size: 14px; cursor: pointer;
+    color: #555; transition: all 0.2s; margin-bottom: 2px;
+  }
+  .pengaturan-menu-item:hover { background: #f0f0f0; }
+  .pengaturan-menu-item.active { background: #1e1b3a; color: white; font-weight: 700; }
+  .pengaturan-form { background: white; border-radius: 14px; padding: 2rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .pengaturan-form h2 { font-size: 18px; font-weight: 800; color: #1e1b3a; margin-bottom: 1.5rem; }
+  .peng-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  /* ========== LOG AKTIVITAS ========== */
+  .log-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+  .btn-filter {
+    display: flex; align-items: center; gap: 8px; padding: 10px 18px;
+    border-radius: 8px; border: 1.5px solid #e0e0e0; background: white;
+    font-size: 13px; font-weight: 600; cursor: pointer; font-family: var(--font); color: #555;
+  }
+
+  /* ========== PANDUAN PESERTA ========== */
+  .bantuan-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-bottom: 2rem; }
+  .bantuan-card {
+    background: white; border-radius: 12px; padding: 1rem; text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06); cursor: pointer; transition: all 0.2s;
+  }
+  .bantuan-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+  .bantuan-card-icon { font-size: 28px; margin-bottom: 8px; }
+  .bantuan-card h4 { font-size: 12px; font-weight: 700; color: #1e1b3a; margin-bottom: 4px; }
+  .bantuan-card p { font-size: 11px; color: #888; line-height: 1.4; }
+  .bantuan-content-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; }
+  .bantuan-section { background: white; border-radius: 14px; padding: 1.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .bantuan-section h3 { font-size: 15px; font-weight: 700; color: #1e1b3a; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
+  .panduan-step { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+  .panduan-step-num {
+    width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+    background: #1e1b3a; color: white; display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+  }
+  .panduan-step-text h4 { font-size: 13px; font-weight: 700; color: #333; }
+  .panduan-step-text p { font-size: 12px; color: #888; }
+  .aturan-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; font-size: 13px; color: #555; }
+  .aturan-icon { font-size: 16px; flex-shrink: 0; }
+  .bayar-step { display: flex; align-items: center; gap: 0; margin-bottom: 1rem; }
+  .bayar-step-icon {
+    width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+  }
+  .faq-item { border: 1px solid #f0f0f0; border-radius: 10px; margin-bottom: 8px; overflow: hidden; }
+  .faq-question {
+    padding: 14px 16px; font-size: 14px; font-weight: 600; color: #333;
+    cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    background: white; transition: background 0.2s;
+  }
+  .faq-question:hover { background: #f8f9fa; }
+  .faq-answer { padding: 0 16px 14px; font-size: 13px; color: #666; line-height: 1.6; display: none; }
+  .faq-item.open .faq-answer { display: block; }
+  .faq-item.open .faq-question { color: #1e1b3a; }
+  .kontak-panitia { background: white; border-radius: 14px; padding: 1.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .kontak-panitia h3 { font-size: 15px; font-weight: 700; color: #1e1b3a; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
+  .kontak-p-item { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 14px; color: #555; }
+  .kontak-p-icon { font-size: 18px; }
+  .btn-chat { flex: 1; padding: 10px; border-radius: 8px; border: 1.5px solid #e0e0e0; background: white; font-size: 13px; font-weight: 600; cursor: pointer; font-family: var(--font); color: #555; }
+  .btn-kirim { flex: 1; padding: 10px; border-radius: 8px; border: none; background: var(--primary); color: white; font-size: 13px; font-weight: 600; cursor: pointer; font-family: var(--font); }
+  .laporkan-section { background: white; border-radius: 14px; padding: 1.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .laporkan-section h3 { font-size: 15px; font-weight: 700; color: #E84855; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
+  .laporkan-select {
+    width: 100%; padding: 10px 14px; border-radius: 8px; border: 1.5px solid #e0e0e0;
+    font-size: 14px; font-family: var(--font); margin-bottom: 10px; outline: none; color: #555;
+  }
+  .laporkan-textarea {
+    width: 100%; padding: 10px 14px; border-radius: 8px; border: 1.5px solid #e0e0e0;
+    font-size: 14px; font-family: var(--font); min-height: 80px; resize: vertical;
+    outline: none; color: #555; margin-bottom: 10px;
+  }
+  .btn-kirim-laporan {
+    width: 100%; padding: 10px; border-radius: 8px; border: none;
+    background: #E84855; color: white; font-size: 14px; font-weight: 700;
+    cursor: pointer; font-family: var(--font);
+  }
+  .status-bayar { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 1rem; }
+  .status-bayar-item { border-radius: 8px; padding: 10px; font-size: 12px; }
+  .sb-menunggu { background: #fff8e1; color: #F39C12; }
+  .sb-berhasil { background: #e8f8ef; color: #27AE60; }
+  .sb-gagal { background: #fdeaea; color: #E74C3C; }
+  .search-bantuan { display: flex; align-items: center; gap: 10px; margin-bottom: 1.5rem; }
+  .search-bantuan input { flex: 1; padding: 12px 16px; border-radius: 10px; border: 1.5px solid #e0e0e0; font-size: 14px; font-family: var(--font); outline: none; }
+
+  /* ========== PENGUMUMAN PESERTA ========== */
+  .peng-peserta-layout { display: grid; grid-template-columns: 280px 1fr; gap: 1.5rem; }
+  .peng-list { background: white; border-radius: 14px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); overflow: hidden; height: fit-content; }
+  .peng-tabs { display: flex; border-bottom: 1px solid #f0f0f0; }
+  .peng-tab { flex: 1; padding: 12px; font-size: 13px; font-weight: 600; text-align: center; cursor: pointer; color: #888; border-bottom: 2px solid transparent; }
+  .peng-tab.active { color: #1e1b3a; border-bottom-color: #1e1b3a; }
+  .peng-list-item { padding: 14px 16px; border-bottom: 1px solid #f0f0f0; cursor: pointer; transition: background 0.15s; }
+  .peng-list-item:hover { background: #f8f9fa; }
+  .peng-list-item.active { background: #f0f7ff; }
+  .peng-list-item h4 { font-size: 14px; font-weight: 700; color: #1e1b3a; margin-bottom: 2px; }
+  .peng-list-item p { font-size: 12px; color: #888; }
+  .peng-baru { display: inline-block; background: #E84855; color: white; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; margin-left: 8px; }
+  .peng-detail { background: white; border-radius: 14px; padding: 2rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .peng-detail h2 { font-size: 20px; font-weight: 800; color: #1e1b3a; margin-bottom: 8px; }
+  .peng-detail-meta { font-size: 13px; color: #888; margin-bottom: 1.5rem; display: flex; gap: 16px; }
+  .peng-detail-body { font-size: 14px; color: #555; line-height: 1.8; }
+  .peserta-table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+  .peserta-table th { background: #f8f9fa; color: #555; padding: 10px 14px; font-size: 13px; font-weight: 600; text-align: left; }
+  .peserta-table td { padding: 10px 14px; font-size: 13px; color: #333; border-bottom: 1px solid #f0f0f0; }
+  .peng-attachments { margin-top: 1.5rem; }
+  .peng-attachments h3 { font-size: 14px; font-weight: 700; color: #1e1b3a; margin-bottom: 10px; }
+  .attachment-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px; background: #f8f9fa; border-radius: 10px;
+  }
+  .attachment-item-info { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  .attachment-icon { font-size: 20px; color: #E84855; }
+  .attachment-name { font-weight: 600; color: #333; }
+  .attachment-size { color: #888; }
+  .btn-unduh { padding: 6px 16px; border-radius: 6px; border: 1.5px solid var(--primary); background: white; color: var(--primary); font-size: 12px; font-weight: 600; cursor: pointer; font-family: var(--font); }
+
+  /* ========== FOOTER ========== */
+  .footer {
+    background: rgba(0,0,0,0.3); padding: 3rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; max-width: 1300px; margin: 0 auto 2rem; }
+  .footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .footer-logo {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: linear-gradient(135deg, #E84855, #2E86AB);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 800; color: white;
+  }
+  .footer-brand-text { font-size: 16px; font-weight: 800; }
+  .footer-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+  .footer-col h4 { font-size: 14px; font-weight: 700; margin-bottom: 1rem; color: var(--accent); }
+  .footer-col a { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 8px; cursor: pointer; transition: color 0.2s; }
+  .footer-col a:hover { color: white; }
+  .footer-bottom { text-align: center; font-size: 13px; color: var(--text-muted); padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); max-width: 1300px; margin: 0 auto; }
+
+  /* ========== MISC ========== */
+  .page-header { padding: 3rem 3rem 1rem; }
+  .page-header h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 8px; }
+  .page-header p { font-size: 16px; color: var(--text-muted); }
+  .page-header-line { width: 60px; height: 4px; background: var(--accent); border-radius: 2px; margin-bottom: 1rem; }
+
+  .alert-success { background: rgba(39,174,96,0.2); border: 1px solid rgba(39,174,96,0.4); border-radius: 10px; padding: 12px 16px; font-size: 14px; color: #27AE60; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+
+<!-- ========== PAGE: BERANDA ========== -->
+<div class="page active" id="page-beranda">
+  <nav class="navbar">
+    <div class="navbar-brand" onclick="showPage('beranda')">
+      <div class="navbar-logo">
+        <img src="logo.png" alt="OSN Logo">
+      </div>
+      <div class="navbar-brand-text">
+        <h2>OSN</h2>
+        <span>Olimpiade Sains Nasional</span>
+      </div>
+    </div>
+    <div class="navbar-nav">
+      <div class="nav-link active-nav" onclick="showPage('beranda')">Beranda</div>
+      <div class="nav-link" onclick="showPage('tentang')">Tentang OSN</div>
+      <div class="nav-link" onclick="showPage('bidang')">Bidang Lomba</div>
+      <div class="nav-link" onclick="showPage('jadwal')">Jadwal</div>
+      <div class="nav-link" onclick="showPage('panduan-pub')">Panduan</div>
+      <div class="nav-link" onclick="showPage('pengumuman-pub')">Pengumuman</div>
+      <div class="nav-link" onclick="showPage('kontak')">Kontak</div>
+    </div>
+    <div class="navbar-actions">
+      <button class="btn-nav btn-nav-peserta" onclick="showPage('login-peserta')">👤 Login Peserta</button>
+      <button class="btn-nav btn-nav-admin" onclick="showPage('login-admin')">⚙️ Login Admin</button>
+    </div>
+  </nav>
+  <div class="ticker-bar">
+    <span class="ticker-label">📢 Pengumuman Terbaru</span>
+    <span class="ticker-text">Pendaftaran OSN Tingkat Daerah Tahun 2026 telah dibuka! Klik tombol Daftar Sekarang untuk mendaftar.</span>
+    <span class="ticker-link" onclick="showPage('pengumuman-pub')">Lihat Semua Pengumuman →</span>
+  </div>
+  <div class="hero">
+    <div class="hero-content">
+    <h1>Selamat Datang di Olimpiade Sains Nasional</h1>
+    <h2 class="tingkat-daerah">Tingkat Daerah</h2>
+      <p>Wadah bagi generasi terbaik bangsa untuk berprestasi, berkompetisi, dan mengharumkan nama daerah di bidang sains.</p>
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="showPage('register')">📝 Daftar Sekarang</button>
+        <button class="btn-secondary" onclick="showPage('panduan-pub')">📖 Lihat Panduan</button>
+      </div>
+    </div>
+    <div class="hero-img">
+      <div class="hero-img-placeholder">
+        <div style="font-size:64px;">🎓</div>
+        <p>Olimpiade Sains Nasional 2026</p>
+      </div>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="stats-grid">
+      <div class="stat-item"><h3>1.245</h3><p>Total Peserta Terdaftar</p></div>
+      <div class="stat-item"><h3>320</h3><p>Sekolah Berpartisipasi</p></div>
+      <div class="stat-item"><h3>8</h3><p>Bidang Ilmu Dilombakan</p></div>
+      <div class="stat-item"><h3>2003</h3><p>Tahun Pertama OSN</p></div>
+    </div>
+  </div>
+
+  <!-- Bidang Lomba Preview -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">BIDANG LOMBA</div>
+      <h2>Pilih Bidang Keilmuanmu</h2>
+      <p>OSN mempertandingkan berbagai bidang ilmu sains untuk mengembangkan potensi dan bakat peserta didik di Indonesia.</p>
+    </div>
+    <div class="bidang-grid">
+      <div class="bidang-card">
+        <div class="bidang-icon" style="background:#3b82f6;">➕</div>
+        <h3>Matematika</h3>
+        <p>Mengembangkan kemampuan berpikir logis, analitis, dan pemecahan masalah.</p>
+      </div>
+      <div class="bidang-card">
+        <div class="bidang-icon" style="background:#10b981;">⚛️</div>
+        <h3>Fisika</h3>
+        <p>Menguji pemahaman konsep fisika dan penerapannya dalam kehidupan sehari-hari.</p>
+      </div>
+      <div class="bidang-card">
+        <div class="bidang-icon" style="background:#8b5cf6;">🧪</div>
+        <h3>Kimia</h3>
+        <p>Menguji pengetahuan tentang struktur, sifat, dan perubahan materi.</p>
+      </div>
+      <div class="bidang-card">
+        <div class="bidang-icon" style="background:#14b8a6;">🌿</div>
+        <h3>Biologi</h3>
+        <p>Menguji pemahaman tentang makhluk hidup, lingkungan, dan keanekaragaman hayati.</p>
+      </div>
+      <div class="bidang-card">
+        <div class="bidang-icon" style="background:#f97316;">💻</div>
+        <h3>Informatika</h3>
+        <p>Menguji kemampuan dalam algoritma, pemrograman, dan berpikir komputasional.</p>
+      </div>
+      <div class="bidang-card">
+        <div class="bidang-icon" style="background:#1e3a5f;">🔭</div>
+        <h3>Astronomi</h3>
+        <p>Menguji pengetahuan tentang benda langit, alam semesta, dan fenomena astronomi.</p>
+      </div>
+      <div class="bidang-card">
+        <div class="bidang-icon" style="background:#eab308;">📈</div>
+        <h3>Ekonomi</h3>
+        <p>Menguji pemahaman konsep ekonomi, bisnis, dan pengambilan keputusan.</p>
+      </div>
+      <div class="bidang-card">
+        <div class="bidang-icon" style="background:#92400e;">🌍</div>
+        <h3>Kebumian</h3>
+        <p>Menguji pengetahuan tentang bumi, geosfer, dan sumber daya alam.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <button class="btn-secondary" onclick="showPage('bidang')">Lihat Semua Bidang →</button>
+    </div>
+  </div>
+
+  <!-- Tentang OSN Preview -->
+  <div style="background:rgba(0,0,0,0.15); padding: 5rem 3rem;">
+    <div style="max-width:1300px;margin:0 auto;">
+      <div class="about-grid">
+        <div class="about-content">
+          <div class="section-tag">TENTANG OSN</div>
+          <h2>Mengenal Lebih Dekat Olimpiade Sains Nasional</h2>
+          <p>Olimpiade Sains Nasional adalah ajang kompetisi tahunan dalam bidang sains bagi peserta didik SD, SMP, dan SMA/SMK/MA/sederajat yang diselenggarakan oleh Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi Republik Indonesia.</p>
+          <div class="about-feature">
+            <div class="about-feature-icon">🎯</div>
+            <div class="about-feature-text">
+              <h4>Menumbuhkan Semangat Kompetisi</h4>
+              <p>Membangun jiwa kompetitif yang sehat di bidang sains</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">🧠</div>
+            <div class="about-feature-text">
+              <h4>Meningkatkan Kemampuan Berpikir</h4>
+              <p>Melatih berpikir kritis, logis, dan kreatif sejak dini</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">⭐</div>
+            <div class="about-feature-text">
+              <h4>Menjaring Talenta Terbaik</h4>
+              <p>Mempersiapkan peserta untuk kompetisi sains tingkat nasional</p>
+            </div>
+          </div>
+          <button class="btn-secondary" style="margin-top:1.5rem;" onclick="showPage('tentang')">Selengkapnya →</button>
+        </div>
+        <div class="about-visual">
+          <h3 style="font-size:18px;font-weight:800;margin-bottom:1.5rem;">Sejarah OSN</h3>
+          <div class="timeline-item">
+            <div class="timeline-dot">03</div>
+            <div class="timeline-content">
+              <h4>2003 — Tahun Pertama</h4>
+              <p>OSN pertama kali diselenggarakan sebagai realisasi kebutuhan kompetisi sains terstruktur di Indonesia.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot">10</div>
+            <div class="timeline-content">
+              <h4>2010 — Ekspansi Bidang</h4>
+              <p>Penambahan berbagai bidang ilmu seperti Ekonomi, Kebumian, dan Astronomi.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot">20</div>
+            <div class="timeline-content">
+              <h4>2020 — OSN Online</h4>
+              <p>Adaptasi format daring di tengah pandemi, memperluas jangkauan ke seluruh Indonesia.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot">26</div>
+            <div class="timeline-content">
+              <h4>2026 — OSN Tingkat Daerah</h4>
+              <p>Pendaftaran OSN Tingkat Daerah 2026 resmi dibuka untuk seluruh peserta.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Jadwal Preview -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">JADWAL</div>
+      <h2>Jadwal Pelaksanaan OSN 2026</h2>
+      <p>Informasi lengkap jadwal pelaksanaan Olimpiade Sains Nasional</p>
+    </div>
+    <div class="jadwal-table">
+      <div class="jadwal-table-header">
+        <div>No</div><div>Kegiatan</div><div>Tanggal</div>
+      </div>
+      <div class="jadwal-row">
+        <div><div class="jadwal-num">1</div></div>
+        <div class="jadwal-kegiatan"><div class="jadwal-icon" style="background:rgba(255,255,255,0.15);">📝</div><div><h4>Pendaftaran Peserta</h4></div></div>
+        <div class="jadwal-date">📅 1 Maret – 31 Maret 2026</div>
+      </div>
+      <div class="jadwal-row">
+        <div><div class="jadwal-num">2</div></div>
+        <div class="jadwal-kegiatan"><div class="jadwal-icon" style="background:rgba(255,255,255,0.15);">🏫</div><div><h4>Seleksi Tingkat Kabupaten/Kota</h4></div></div>
+        <div class="jadwal-date">📅 21 April – 25 April 2026</div>
+      </div>
+      <div class="jadwal-row">
+        <div><div class="jadwal-num">3</div></div>
+        <div class="jadwal-kegiatan"><div class="jadwal-icon" style="background:rgba(255,255,255,0.15);">🏛️</div><div><h4>Seleksi Tingkat Provinsi</h4></div></div>
+        <div class="jadwal-date">📅 19 Mei – 23 Mei 2026</div>
+      </div>
+      <div class="jadwal-row">
+        <div><div class="jadwal-num">4</div></div>
+        <div class="jadwal-kegiatan"><div class="jadwal-icon" style="background:rgba(255,255,255,0.15);">🏆</div><div><h4>Seleksi Tingkat Nasional</h4></div></div>
+        <div class="jadwal-date">📅 14 Juli – 20 Juli 2026</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:1.5rem;">
+      <button class="btn-secondary" onclick="showPage('jadwal')">Lihat Jadwal Lengkap →</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <div class="footer-logo">OSN</div>
+          <div class="footer-brand-text">OSN — Olimpiade Sains Nasional</div>
+        </div>
+        <p class="footer-desc">Wadah bagi generasi terbaik bangsa untuk berprestasi dan mengharumkan nama daerah di bidang sains.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <a onclick="showPage('beranda')">Beranda</a>
+        <a onclick="showPage('tentang')">Tentang OSN</a>
+        <a onclick="showPage('bidang')">Bidang Lomba</a>
+        <a onclick="showPage('jadwal')">Jadwal</a>
+      </div>
+      <div class="footer-col">
+        <h4>Informasi</h4>
+        <a onclick="showPage('panduan-pub')">Panduan</a>
+        <a onclick="showPage('pengumuman-pub')">Pengumuman</a>
+        <a onclick="showPage('kontak')">Kontak</a>
+      </div>
+      <div class="footer-col">
+        <h4>Akun</h4>
+        <a onclick="showPage('login-peserta')">Login Peserta</a>
+        <a onclick="showPage('login-admin')">Login Admin</a>
+        <a onclick="showPage('register')">Daftar Baru</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Olimpiade Sains Nasional. Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi RI.</div>
+  </footer>
+</div>
+
+<!-- ========== PAGE: TENTANG OSN ========== -->
+<div class="page" id="page-tentang">
+  <nav class="navbar">
+    <div class="navbar-brand" onclick="showPage('beranda')"><div class="navbar-logo">OSN</div><div class="navbar-brand-text"><h2>OSN</h2><span>Olimpiade Sains Nasional</span></div></div>
+    <div class="navbar-nav">
+      <div class="nav-link" onclick="showPage('beranda')">Beranda</div>
+      <div class="nav-link active-nav" onclick="showPage('tentang')">Tentang OSN</div>
+      <div class="nav-link" onclick="showPage('bidang')">Bidang Lomba</div>
+      <div class="nav-link" onclick="showPage('jadwal')">Jadwal</div>
+      <div class="nav-link" onclick="showPage('panduan-pub')">Panduan</div>
+      <div class="nav-link" onclick="showPage('pengumuman-pub')">Pengumuman</div>
+      <div class="nav-link" onclick="showPage('kontak')">Kontak</div>
+    </div>
+    <div class="navbar-actions">
+      <button class="btn-nav btn-nav-peserta" onclick="showPage('login-peserta')">👤 Login Peserta</button>
+      <button class="btn-nav btn-nav-admin" onclick="showPage('login-admin')">⚙️ Login Admin</button>
+    </div>
+  </nav>
+  <div class="ticker-bar"><span class="ticker-label">📢 Pengumuman Terbaru</span><span class="ticker-text">Pendaftaran OSN Tingkat Daerah Tahun 2026 telah dibuka!</span><span class="ticker-link" onclick="showPage('pengumuman-pub')">Lihat Semua Pengumuman →</span></div>
+  <div class="page-header">
+    <div class="page-header-line"></div>
+    <h1>TENTANG OSN</h1>
+    <p>Mengenal lebih dekat Olimpiade Sains Nasional</p>
+  </div>
+  <div class="section" style="padding-top:2rem;">
+    <div class="about-grid">
+      <div class="about-content">
+        <div class="section-tag">APA ITU OSN?</div>
+        <h2>Olimpiade Sains Nasional</h2>
+        <p>Olimpiade Sains Nasional adalah ajang kompetisi tahunan dalam bidang sains bagi peserta didik SD, SMP, dan SMA/SMK/MA/sederajat yang diselenggarakan oleh Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi Republik Indonesia.</p>
+        <p>OSN menjadi salah satu kompetisi paling bergengsi di Indonesia yang diikuti oleh jutaan siswa dari seluruh penjuru nusantara setiap tahunnya.</p>
+        <div style="background:rgba(255,255,255,0.12);border-radius:14px;padding:1.5rem;margin-top:1rem;">
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:1rem;color:var(--accent);">TUJUAN DAN MANFAAT</h3>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+            <li style="display:flex;align-items:center;gap:10px;font-size:14px;"><span style="color:var(--accent);font-size:18px;">✓</span> Menumbuhkan semangat kompetisi di bidang sains</li>
+            <li style="display:flex;align-items:center;gap:10px;font-size:14px;"><span style="color:var(--accent);font-size:18px;">✓</span> Meningkatkan kemampuan berpikir kritis, logis, dan kreatif</li>
+            <li style="display:flex;align-items:center;gap:10px;font-size:14px;"><span style="color:var(--accent);font-size:18px;">✓</span> Menjaring dan membina talenta sains terbaik di Indonesia</li>
+            <li style="display:flex;align-items:center;gap:10px;font-size:14px;"><span style="color:var(--accent);font-size:18px;">✓</span> Mempersiapkan peserta untuk kompetisi sains tingkat nasional</li>
+          </ul>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="section-tag">SEJARAH OSN</div>
+        <br>
+        <div class="timeline-item"><div class="timeline-dot">03</div><div class="timeline-content"><h4>2003 — Tahun Pertama</h4><p>OSN pertama kali diselenggarakan sebagai realisasi kebutuhan akan kompetisi sains yang terstruktur dan berjenjang di Indonesia.</p></div></div>
+        <div class="timeline-item"><div class="timeline-dot">05</div><div class="timeline-content"><h4>2005 — Pertumbuhan Peserta</h4><p>Jumlah peserta meningkat pesat, OSN mulai diakui sebagai kompetisi bergengsi tingkat nasional.</p></div></div>
+        <div class="timeline-item"><div class="timeline-dot">10</div><div class="timeline-content"><h4>2010 — Ekspansi Bidang</h4><p>Penambahan bidang Ekonomi, Kebumian, dan Astronomi untuk memperluas cakupan kompetisi.</p></div></div>
+        <div class="timeline-item"><div class="timeline-dot">20</div><div class="timeline-content"><h4>2020 — Format Online</h4><p>Adaptasi ke format daring saat pandemi, membuka kesempatan lebih luas bagi peserta di seluruh Indonesia.</p></div></div>
+        <div class="timeline-item"><div class="timeline-dot">26</div><div class="timeline-content"><h4>2026 — OSN Tingkat Daerah</h4><p>Penyelenggaraan OSN Tingkat Daerah 2026 resmi dibuka untuk seluruh peserta didik Indonesia.</p></div></div>
+      </div>
+    </div>
+    <div style="margin-top:3rem;">
+      <div class="section-header"><div class="section-tag">STRUKTUR PENYELENGGARAAN</div><h2>Jenjang Kompetisi OSN</h2></div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:1rem;">
+        <div class="bidang-card"><div class="bidang-icon" style="background:#3b82f6;">🏫</div><h3>Tingkat Sekolah</h3><p>Seleksi awal di tingkat sekolah masing-masing untuk menentukan wakil ke tingkat kabupaten/kota.</p></div>
+        <div class="bidang-card"><div class="bidang-icon" style="background:#10b981;">🏘️</div><h3>Tingkat Kabupaten/Kota</h3><p>Seleksi peserta dari berbagai sekolah di wilayah kabupaten/kota.</p></div>
+        <div class="bidang-card"><div class="bidang-icon" style="background:#8b5cf6;">🏛️</div><h3>Tingkat Provinsi</h3><p>Kompetisi peserta terbaik dari seluruh kabupaten/kota di provinsi masing-masing.</p></div>
+        <div class="bidang-card"><div class="bidang-icon" style="background:#f97316;">🏆</div><h3>Tingkat Nasional</h3><p>Puncak kompetisi yang mempertemukan juara provinsi dari seluruh Indonesia.</p></div>
+      </div>
+    </div>
+  </div>
+  <footer class="footer"><div class="footer-bottom">© 2026 Olimpiade Sains Nasional. Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi RI.</div></footer>
+</div>
+
+<!-- ========== PAGE: BIDANG LOMBA ========== -->
+<div class="page" id="page-bidang">
+  <nav class="navbar">
+    <div class="navbar-brand" onclick="showPage('beranda')"><div class="navbar-logo">OSN</div><div class="navbar-brand-text"><h2>OSN</h2><span>Olimpiade Sains Nasional</span></div></div>
+    <div class="navbar-nav">
+      <div class="nav-link" onclick="showPage('beranda')">Beranda</div>
+      <div class="nav-link" onclick="showPage('tentang')">Tentang OSN</div>
+      <div class="nav-link active-nav" onclick="showPage('bidang')">Bidang Lomba</div>
+      <div class="nav-link" onclick="showPage('jadwal')">Jadwal</div>
+      <div class="nav-link" onclick="showPage('panduan-pub')">Panduan</div>
+      <div class="nav-link" onclick="showPage('pengumuman-pub')">Pengumuman</div>
+      <div class="nav-link" onclick="showPage('kontak')">Kontak</div>
+    </div>
+    <div class="navbar-actions">
+      <button class="btn-nav btn-nav-peserta" onclick="showPage('login-peserta')">👤 Login Peserta</button>
+      <button class="btn-nav btn-nav-admin" onclick="showPage('login-admin')">⚙️ Login Admin</button>
+    </div>
+  </nav>
+  <div class="ticker-bar"><span class="ticker-label">📢 Pengumuman Terbaru</span><span class="ticker-text">Pendaftaran OSN Tingkat Daerah Tahun 2026 telah dibuka!</span><span class="ticker-link" onclick="showPage('pengumuman-pub')">Lihat Semua Pengumuman →</span></div>
+  <div class="page-header">
+    <div class="page-header-line"></div>
+    <h1>BIDANG LOMBA</h1>
+    <p>OSN mempertandingkan berbagai bidang ilmu sains untuk mengembangkan potensi dan bakat peserta didik di Indonesia.</p>
+  </div>
+  <div class="section" style="padding-top:2rem;">
+    <div class="bidang-grid">
+      <div class="bidang-card"><div class="bidang-icon" style="background:#3b82f6;">➕</div><h3>Matematika</h3><p>Mengembangkan kemampuan berpikir logis, analitis, dan pemecahan masalah.</p></div>
+      <div class="bidang-card"><div class="bidang-icon" style="background:#10b981;">⚛️</div><h3>Fisika</h3><p>Menguji pemahaman konsep fisika dan penerapannya dalam kehidupan sehari-hari.</p></div>
+      <div class="bidang-card"><div class="bidang-icon" style="background:#8b5cf6;">🧪</div><h3>Kimia</h3><p>Menguji pengetahuan tentang struktur, sifat, dan perubahan materi.</p></div>
+      <div class="bidang-card"><div class="bidang-icon" style="background:#14b8a6;">🌿</div><h3>Biologi</h3><p>Menguji pemahaman tentang makhluk hidup, lingkungan, dan keanekaragaman hayati.</p></div>
+      <div class="bidang-card"><div class="bidang-icon" style="background:#f97316;">💻</div><h3>Informatika / Komputer</h3><p>Menguji kemampuan dalam algoritma, pemrograman, dan berpikir komputasional.</p></div>
+      <div class="bidang-card"><div class="bidang-icon" style="background:#1e3a5f;">🔭</div><h3>Astronomi</h3><p>Menguji pengetahuan tentang benda langit, alam semesta, dan fenomena astronomi.</p></div>
+      <div class="bidang-card"><div class="bidang-icon" style="background:#eab308;">📈</div><h3>Ekonomi</h3><p>Menguji pemahaman konsep ekonomi, bisnis, dan pengambilan keputusan.</p></div>
+      <div class="bidang-card"><div class="bidang-icon" style="background:#92400e;">🌍</div><h3>Kebumian</h3><p>Menguji pengetahuan tentang bumi, geosfer, dan sumber daya alam.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem;">
+      <button class="btn-primary" onclick="showPage('register')">Daftar Sekarang →</button>
+    </div>
+  </div>
+  <footer class="footer"><div class="footer-bottom">© 2026 Olimpiade Sains Nasional.</div></footer>
+</div>
+
+<!-- ========== PAGE: JADWAL ========== -->
+<div class="page" id="page-jadwal">
+  <nav class="navbar">
+    <div class="navbar-brand" onclick="showPage('beranda')"><div class="navbar-logo">OSN</div><div class="navbar-brand-text"><h2>OSN</h2><span>Olimpiade Sains Nasional</span></div></div>
+    <div class="navbar-nav">
+      <div class="nav-link" onclick="showPage('beranda')">Beranda</div>
+      <div class="nav-link" onclick="showPage('tentang')">Tentang OSN</div>
+      <div class="nav-link" onclick="showPage('bidang')">Bidang Lomba</div>
+      <div class="nav-link active-nav" onclick="showPage('jadwal')">Jadwal</div>
+      <div class="nav-link" onclick="showPage('panduan-pub')">Panduan</div>
+      <div class="nav-link" onclick="showPage('pengumuman-pub')">Pengumuman</div>
+      <div class="nav-link" onclick="showPage('kontak')">Kontak</div>
+    </div>
+    <div class="navbar-actions">
+      <button class="btn-nav btn-nav-peserta" onclick="showPage('login-peserta')">👤 Login Peserta</button>
+      <button class="btn-nav btn-nav-admin" onclick="showPage('login-admin')">⚙️ Login Admin</button>
+    </div>
+  </nav>
+  <div class="ticker-bar"><span class="ticker-label">📢 Pengumuman Terbaru</span><span class="ticker-text">Pendaftaran OSN Tingkat Daerah Tahun 2026 telah dibuka!</span><span class="ticker-link">Lihat Semua →</span></div>
+  <div class="page-header"><div class="page-header-line"></div><h1>JADWAL LOMBA</h1><p>Informasi jadwal pelaksanaan Olimpiade Sains Nasional</p></div>
+  <div class="section" style="padding-top:2rem;">
+    <div class="jadwal-container">
+      <div class="jadwal-menu">
+        <div class="jadwal-menu-item active"><span>📅</span> Jadwal Umum</div>
+        <div class="jadwal-menu-item"><span>📅</span> Seleksi Kab/Kota</div>
+        <div class="jadwal-menu-item"><span>📅</span> Seleksi Provinsi</div>
+        <div class="jadwal-menu-item"><span>📅</span> Seleksi Nasional</div>
+      </div>
+      <div>
+        <div class="jadwal-table">
+          <div class="jadwal-table-header"><div>No</div><div>Kegiatan</div><div>Tanggal</div></div>
+          <div class="jadwal-row"><div><div class="jadwal-num">1</div></div><div class="jadwal-kegiatan"><div class="jadwal-icon" style="background:rgba(255,255,255,0.15);">📝</div><div><h4>Pendaftaran Peserta</h4></div></div><div class="jadwal-date">📅 1 Maret – 31 Maret 2026</div></div>
+          <div class="jadwal-row"><div><div class="jadwal-num">2</div></div><div class="jadwal-kegiatan"><div class="jadwal-icon" style="background:rgba(255,255,255,0.15);">✅</div><div><h4>Verifikasi Dokumen</h4></div></div><div class="jadwal-date">📅 1 April – 10 April 2026</div></div>
+          <div class="jadwal-row"><div><div class="jadwal-num">3</div></div><div class="jadwal-kegiatan"><div class="jadwal-icon" style="background:rgba(255,255,255,0.15);">🏫</div><div><h4>Seleksi Tingkat Kabupaten/Kota</h4></div></div><div class="jadwal-date">📅 21 April – 25 April 2026</div></div>
+          <div class="jadwal-row"><div><div class="jadwal-num">4</div></div><div class="jadwal-kegiatan"><div class="jadwal-icon" style="background:rgba(255,255,255,0.15);">📢</div><div><h4>Pengumuman Hasil Kab/Kota</h4></div></div><div class="jadwal-date">📅 30 April 2026</div></div>
+          <div class="jadwal-row"><div><div class="jadwal-num">5</div></div><div class="jadwal-kegiatan"><div class="jadwal-icon" style="background:rgba(255,255,255,0.15);">🏛️</div><div><h4>Seleksi Tingkat Provinsi</h4></div></div><div class="jadwal-date">📅 19 Mei – 23 Mei 2026</div></div>
+          <div class="jadwal-row"><div><div class="jadwal-num">6</div></div><div class="jadwal-kegiatan"><div class="jadwal-icon" style="background:rgba(255,255,255,0.15);">📢</div><div><h4>Pengumuman Hasil Provinsi</h4></div></div><div class="jadwal-date">📅 1 Juni 2026</div></div>
+          <div class="jadwal-row"><div><div class="jadwal-num">7</div></div><div class="jadwal-kegiatan"><div class="jadwal-icon" style="background:rgba(255,255,255,0.15);">🏆</div><div><h4>Seleksi Tingkat Nasional</h4></div></div><div class="jadwal-date">📅 14 Juli – 20 Juli 2026</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="footer"><div class="footer-bottom">© 2026 Olimpiade Sains Nasional.</div></footer>
+</div>
+
+<!-- ========== PAGE: PANDUAN PUBLIK ========== -->
+<div class="page" id="page-panduan-pub">
+  <nav class="navbar">
+    <div class="navbar-brand" onclick="showPage('beranda')"><div class="navbar-logo">OSN</div><div class="navbar-brand-text"><h2>OSN</h2><span>Olimpiade Sains Nasional</span></div></div>
+    <div class="navbar-nav">
+      <div class="nav-link" onclick="showPage('beranda')">Beranda</div>
+      <div class="nav-link" onclick="showPage('tentang')">Tentang OSN</div>
+      <div class="nav-link" onclick="showPage('bidang')">Bidang Lomba</div>
+      <div class="nav-link" onclick="showPage('jadwal')">Jadwal</div>
+      <div class="nav-link active-nav" onclick="showPage('panduan-pub')">Panduan</div>
+      <div class="nav-link" onclick="showPage('pengumuman-pub')">Pengumuman</div>
+      <div class="nav-link" onclick="showPage('kontak')">Kontak</div>
+    </div>
+    <div class="navbar-actions">
+      <button class="btn-nav btn-nav-peserta" onclick="showPage('login-peserta')">👤 Login Peserta</button>
+      <button class="btn-nav btn-nav-admin" onclick="showPage('login-admin')">⚙️ Login Admin</button>
+    </div>
+  </nav>
+  <div class="ticker-bar"><span class="ticker-label">📢 Pengumuman Terbaru</span><span class="ticker-text">Pendaftaran OSN Tingkat Daerah Tahun 2026 telah dibuka!</span><span class="ticker-link">Lihat Semua →</span></div>
+  <div class="page-header"><div class="page-header-line"></div><h1>PANDUAN OSN</h1><p>Panduan dan informasi penting yang dapat membantu peserta dalam mengikuti Olimpiade Sains Nasional</p></div>
+  <div class="section" style="padding-top:2rem;">
+    <div class="panduan-grid">
+      <div class="panduan-card">
+        <div class="panduan-card-icon" style="background:rgba(59,130,246,0.2);">📝</div>
+        <h3>Cara Pendaftaran</h3>
+        <p>Langkah-langkah untuk mendaftar sebagai peserta OSN Tingkat Daerah</p>
+        <ul class="panduan-steps">
+          <li><div class="step-num">1</div><span>Kunjungi halaman Daftar Sekarang</span></li>
+          <li><div class="step-num">2</div><span>Isi data akun (email & password)</span></li>
+          <li><div class="step-num">3</div><span>Lengkapi data pribadi dan sekolah</span></li>
+          <li><div class="step-num">4</div><span>Pilih bidang lomba yang diminati</span></li>
+          <li><div class="step-num">5</div><span>Upload dokumen yang diperlukan</span></li>
+          <li><div class="step-num">6</div><span>Konfirmasi dan submit pendaftaran</span></li>
+        </ul>
+      </div>
+      <div class="panduan-card">
+        <div class="panduan-card-icon" style="background:rgba(16,185,129,0.2);">📄</div>
+        <h3>Syarat Peserta</h3>
+        <p>Persyaratan yang harus dipenuhi untuk mengikuti OSN Tingkat Daerah</p>
+        <ul class="panduan-steps">
+          <li><div class="step-num">✓</div><span>WNI terdaftar sebagai siswa aktif SD/SMP/SMA</span></li>
+          <li><div class="step-num">✓</div><span>Belum pernah meraih medali OSN tingkat nasional</span></li>
+          <li><div class="step-num">✓</div><span>Mendapatkan rekomendasi dari kepala sekolah</span></li>
+          <li><div class="step-num">✓</div><span>Memiliki NISN yang valid dan aktif</span></li>
+          <li><div class="step-num">✓</div><span>Berdomisili sesuai daerah pendaftaran</span></li>
+        </ul>
+      </div>
+      <div class="panduan-card">
+        <div class="panduan-card-icon" style="background:rgba(139,92,246,0.2);">📁</div>
+        <h3>Dokumen yang Diperlukan</h3>
+        <p>Dokumen yang harus diupload saat pendaftaran</p>
+        <ul class="panduan-steps">
+          <li><div class="step-num">1</div><span>Foto diri terbaru (3x4, format JPG/PNG, maks 2MB)</span></li>
+          <li><div class="step-num">2</div><span>Kartu pelajar (format JPG/PNG, maks 2MB)</span></li>
+          <li><div class="step-num">3</div><span>Surat rekomendasi dari kepala sekolah (PDF, maks 2MB)</span></li>
+        </ul>
+      </div>
+      <div class="panduan-card">
+        <div class="panduan-card-icon" style="background:rgba(247,201,72,0.2);">💳</div>
+        <h3>Informasi Pembayaran</h3>
+        <p>Tata cara pembayaran biaya pendaftaran</p>
+        <ul class="panduan-steps">
+          <li><div class="step-num">1</div><span>Biaya pendaftaran: Rp 150.000 per peserta</span></li>
+          <li><div class="step-num">2</div><span>Metode: Transfer bank atau e-QRIS</span></li>
+          <li><div class="step-num">3</div><span>Upload bukti transfer ke sistem</span></li>
+          <li><div class="step-num">4</div><span>Verifikasi pembayaran oleh admin (1x24 jam)</span></li>
+        </ul>
+      </div>
+      <div class="panduan-card">
+        <div class="panduan-card-icon" style="background:rgba(232,72,85,0.2);">📋</div>
+        <h3>Aturan dan Ketentuan Ujian</h3>
+        <p>Aturan yang wajib dipatuhi saat pelaksanaan ujian</p>
+        <ul class="panduan-steps">
+          <li><div class="step-num">!</div><span>Dilarang keluar dari tab atau halaman ujian</span></li>
+          <li><div class="step-num">!</div><span>Dilarang menyontek atau bekerja sama</span></li>
+          <li><div class="step-num">!</div><span>Waktu ujian tidak dapat dihentikan atau dijeda</span></li>
+          <li><div class="step-num">!</div><span>Pelanggaran dapat menyebabkan diskualifikasi</span></li>
+        </ul>
+      </div>
+      <div class="panduan-card">
+        <div class="panduan-card-icon" style="background:rgba(20,184,166,0.2);">🏅</div>
+        <h3>Sistem Penilaian</h3>
+        <p>Informasi mengenai sistem penilaian dan kelulusan</p>
+        <ul class="panduan-steps">
+          <li><div class="step-num">✓</div><span>Ujian berbentuk pilihan ganda (25-50 soal)</span></li>
+          <li><div class="step-num">✓</div><span>Durasi ujian: 90-120 menit per mata pelajaran</span></li>
+          <li><div class="step-num">✓</div><span>Nilai berdasarkan jumlah jawaban benar</span></li>
+          <li><div class="step-num">✓</div><span>Hasil ujian dapat dilihat langsung setelah selesai</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <footer class="footer"><div class="footer-bottom">© 2026 Olimpiade Sains Nasional.</div></footer>
+</div>
+
+<!-- ========== PAGE: PENGUMUMAN PUBLIK ========== -->
+<div class="page" id="page-pengumuman-pub">
+  <nav class="navbar">
+    <div class="navbar-brand" onclick="showPage('beranda')"><div class="navbar-logo">OSN</div><div class="navbar-brand-text"><h2>OSN</h2><span>Olimpiade Sains Nasional</span></div></div>
+    <div class="navbar-nav">
+      <div class="nav-link" onclick="showPage('beranda')">Beranda</div>
+      <div class="nav-link" onclick="showPage('tentang')">Tentang OSN</div>
+      <div class="nav-link" onclick="showPage('bidang')">Bidang Lomba</div>
+      <div class="nav-link" onclick="showPage('jadwal')">Jadwal</div>
+      <div class="nav-link" onclick="showPage('panduan-pub')">Panduan</div>
+      <div class="nav-link active-nav" onclick="showPage('pengumuman-pub')">Pengumuman</div>
+      <div class="nav-link" onclick="showPage('kontak')">Kontak</div>
+    </div>
+    <div class="navbar-actions">
+      <button class="btn-nav btn-nav-peserta" onclick="showPage('login-peserta')">👤 Login Peserta</button>
+      <button class="btn-nav btn-nav-admin" onclick="showPage('login-admin')">⚙️ Login Admin</button>
+    </div>
+  </nav>
+  <div class="ticker-bar"><span class="ticker-label">📢 Pengumuman Terbaru</span><span class="ticker-text">Pendaftaran OSN Tingkat Daerah Tahun 2026 telah dibuka!</span><span class="ticker-link">Lihat Semua →</span></div>
+  <div class="page-header"><div class="page-header-line"></div><h1>PENGUMUMAN OSN</h1><p>Informasi dan pengumuman terbaru seputar Olimpiade Sains Nasional</p></div>
+  <div class="section" style="padding-top:2rem;">
+    <div class="pengumuman-list">
+      <div class="pengumuman-item"><div class="pengumuman-icon">📢</div><div class="pengumuman-content"><h4>Pendaftaran OSN Tingkat Daerah 2026 Dibuka</h4><p>Pendaftaran resmi dibuka mulai 1 Maret 2026. Daftar sekarang dan ikuti seleksi!</p></div><div><div class="pengumuman-badge badge-new">BARU</div><div class="pengumuman-date" style="margin-top:6px;">20 Mei 2026</div></div></div>
+      <div class="pengumuman-item"><div class="pengumuman-icon">📅</div><div class="pengumuman-content"><h4>Informasi Pelaksanaan OSN 2026 Tingkat Provinsi</h4><p>Pelaksanaan seleksi tingkat provinsi dijadwalkan pada 19–23 Mei 2026.</p></div><div><div class="pengumuman-badge badge-info">INFO</div><div class="pengumuman-date" style="margin-top:6px;">10 Mei 2026</div></div></div>
+      <div class="pengumuman-item"><div class="pengumuman-icon">📖</div><div class="pengumuman-content"><h4>Panduan Teknis Ujian Online OSN 2026</h4><p>Panduan lengkap tata cara mengikuti ujian OSN secara online tersedia di halaman Panduan.</p></div><div><div class="pengumuman-badge badge-general">PANDUAN</div><div class="pengumuman-date" style="margin-top:6px;">5 Mei 2026</div></div></div>
+      <div class="pengumuman-item"><div class="pengumuman-icon">🗓️</div><div class="pengumuman-content"><h4>Jadwal Pelaksanaan OSN 2026 Lengkap</h4><p>Jadwal lengkap pelaksanaan OSN dari pendaftaran hingga seleksi nasional telah ditetapkan.</p></div><div><div class="pengumuman-badge badge-general">JADWAL</div><div class="pengumuman-date" style="margin-top:6px;">1 Mei 2026</div></div></div>
+      <div class="pengumuman-item"><div class="pengumuman-icon">🎉</div><div class="pengumuman-content"><h4>Pengumuman Pembukaan Pendaftaran OSN 2026</h4><p>Kementerian Pendidikan resmi membuka pendaftaran OSN Tingkat Daerah 2026.</p></div><div><div class="pengumuman-badge badge-general">UMUM</div><div class="pengumuman-date" style="margin-top:6px;">20 April 2026</div></div></div>
+    </div>
+  </div>
+  <footer class="footer"><div class="footer-bottom">© 2026 Olimpiade Sains Nasional.</div></footer>
+</div>
+
+<!-- ========== PAGE: KONTAK ========== -->
+<div class="page" id="page-kontak">
+  <nav class="navbar">
+    <div class="navbar-brand" onclick="showPage('beranda')"><div class="navbar-logo">OSN</div><div class="navbar-brand-text"><h2>OSN</h2><span>Olimpiade Sains Nasional</span></div></div>
+    <div class="navbar-nav">
+      <div class="nav-link" onclick="showPage('beranda')">Beranda</div>
+      <div class="nav-link" onclick="showPage('tentang')">Tentang OSN</div>
+      <div class="nav-link" onclick="showPage('bidang')">Bidang Lomba</div>
+      <div class="nav-link" onclick="showPage('jadwal')">Jadwal</div>
+      <div class="nav-link" onclick="showPage('panduan-pub')">Panduan</div>
+      <div class="nav-link" onclick="showPage('pengumuman-pub')">Pengumuman</div>
+      <div class="nav-link active-nav" onclick="showPage('kontak')">Kontak</div>
+    </div>
+    <div class="navbar-actions">
+      <button class="btn-nav btn-nav-peserta" onclick="showPage('login-peserta')">👤 Login Peserta</button>
+      <button class="btn-nav btn-nav-admin" onclick="showPage('login-admin')">⚙️ Login Admin</button>
+    </div>
+  </nav>
+  <div class="ticker-bar"><span class="ticker-label">📢 Pengumuman Terbaru</span><span class="ticker-text">Pendaftaran OSN Tingkat Daerah Tahun 2026 telah dibuka!</span><span class="ticker-link">Lihat Semua →</span></div>
+  <div class="page-header"><div class="page-header-line"></div><h1>KONTAK</h1><p>Hubungi kami untuk informasi lebih lanjut seputar OSN Tingkat Daerah</p></div>
+  <div class="section" style="padding-top:2rem;">
+    <div class="kontak-grid">
+      <div class="kontak-info">
+        <h3>Informasi Kontak</h3>
+        <div class="kontak-item"><div class="kontak-icon">📧</div><div><h4>Email</h4><p>support@osn.id</p><p>admin@osn.id</p></div></div>
+        <div class="kontak-item"><div class="kontak-icon">📱</div><div><h4>WhatsApp</h4><p>0812-3456-7890</p></div></div>
+        <div class="kontak-item"><div class="kontak-icon">🕐</div><div><h4>Jam Operasional</h4><p>Senin – Jumat: 08.00 – 16.00 WIB</p><p>Sabtu: 08.00 – 12.00 WIB</p></div></div>
+        <div class="kontak-item"><div class="kontak-icon">🏛️</div><div><h4>Alamat</h4><p>Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi RI</p><p>Jl. Jenderal Sudirman, Jakarta Pusat</p></div></div>
+        <div style="background:rgba(255,255,255,0.12);border-radius:14px;padding:1.5rem;margin-top:1rem;">
+          <h4 style="margin-bottom:10px;">🔗 Media Sosial</h4>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:14px;">
+            <span>📘 Facebook: @OlimpiadeSainsNasional</span>
+            <span>📸 Instagram: @osn.kemdikbud</span>
+            <span>▶️ YouTube: OSN Channel</span>
+          </div>
+        </div>
+      </div>
+      <div class="kontak-form">
+        <h3>Kirim Pesan</h3>
+        <div class="form-group"><label class="form-label">Nama Lengkap</label><input type="text" class="form-control" placeholder="Masukkan nama lengkap"></div>
+        <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-control" placeholder="email@contoh.com"></div>
+        <div class="form-group"><label class="form-label">Subjek</label><input type="text" class="form-control" placeholder="Topik pertanyaan"></div>
+        <div class="form-group"><label class="form-label">Pesan</label><textarea class="form-control" placeholder="Tuliskan pesan Anda..."></textarea></div>
+        <button class="btn-submit">Kirim Pesan ✈️</button>
+      </div>
+    </div>
+  </div>
+  <footer class="footer"><div class="footer-bottom">© 2026 Olimpiade Sains Nasional.</div></footer>
+</div>
+
+<!-- ========== PAGE: LOGIN PESERTA ========== -->
+<div class="page" id="page-login-peserta">
+  <div class="login-page">
+    <div style="position:absolute;top:1.5rem;left:2rem;cursor:pointer;color:rgba(255,255,255,0.8);font-size:14px;display:flex;align-items:center;gap:6px;" onclick="showPage('beranda')">← Kembali ke Beranda</div>
+    <div class="login-card">
+      <div class="login-wave"></div>
+      <h2>Login Peserta</h2>
+      <p>Masuk untuk mendaftar</p>
+      <div class="login-form-group">
+        <span class="login-icon">👤</span>
+        <input type="text" class="login-input" placeholder="Username / Email">
+      </div>
+      <div class="login-form-group">
+        <span class="login-icon">🔒</span>
+        <input type="password" class="login-input" placeholder="Password">
+      </div>
+      <div class="login-extras">
+        <label class="login-check"><input type="checkbox"> Remember Me</label>
+        <a class="login-forgot">Forgot Password?</a>
+      </div>
+      <button class="btn-login" onclick="showPage('peserta-dashboard')">Log in</button>
+      <div class="login-alt"><a onclick="showPage('register')">or Sign up</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PAGE: LOGIN ADMIN ========== -->
+<div class="page" id="page-login-admin">
+  <div class="login-page">
+    <div style="position:absolute;top:1.5rem;left:2rem;cursor:pointer;color:rgba(255,255,255,0.8);font-size:14px;display:flex;align-items:center;gap:6px;" onclick="showPage('beranda')">← Kembali ke Beranda</div>
+    <div class="login-card">
+      <div class="login-wave"></div>
+      <h2>Login Admin</h2>
+      <p>Masuk untuk mengelola sistem</p>
+      <div class="login-form-group">
+        <span class="login-icon">👤</span>
+        <input type="text" class="login-input" placeholder="Username">
+      </div>
+      <div class="login-form-group">
+        <span class="login-icon">🔒</span>
+        <input type="password" class="login-input" placeholder="Password">
+      </div>
+      <div class="login-extras">
+        <label class="login-check"><input type="checkbox"> Remember Me</label>
+        <a class="login-forgot">Forgot Password?</a>
+      </div>
+      <button class="btn-login" onclick="showPage('admin-dashboard')">Log in</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PAGE: REGISTER ========== -->
+<div class="page" id="page-register">
+  <div class="page" id="page-register">
+  <h2>Form Pendaftaran</h2>
+
+  <form action="register.php" method="POST">
+    <input type="text" name="nama" placeholder="Nama"><br><br>
+    <input type="email" name="email" placeholder="Email"><br><br>
+    <input type="password" name="password" placeholder="Password"><br><br>
+    
+    <button type="submit">Daftar</button>
+  </form>
+</div>
+  <div class="register-page">
+    <div class="register-left">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:2rem;"><div class="navbar-logo">OSN</div><div><div style="font-size:18px;font-weight:800;">OSN</div><div style="font-size:12px;opacity:0.6;">Olimpiade Sains Nasional</div></div></div>
+      <h2>Registrasi Peserta Olimpiade Sains Nasional</h2>
+      <p style="color:rgba(255,255,255,0.7);">Tingkat Daerah</p>
+      <p>Silahkan isi data diri dengan lengkap dan benar untuk mengikuti seleksi OSN Tingkat Daerah</p>
+      <div style="margin-top:2rem;padding:1.5rem;background:rgba(255,255,255,0.1);border-radius:12px;">
+        <p style="font-size:14px;margin-bottom:12px;">Sudah Punya Akun?</p>
+        <button class="btn-secondary" onclick="showPage('login-peserta')">→ Login Peserta</button>
+      </div>
+    </div>
+    <div class="register-right">
+      <div class="reg-steps-bar">
+        <div class="reg-step current">1</div><div class="reg-step-line"></div>
+        <div class="reg-step">2</div><div class="reg-step-line"></div>
+        <div class="reg-step">3</div><div class="reg-step-line"></div>
+        <div class="reg-step">4</div><div class="reg-step-line"></div>
+        <div class="reg-step">5</div><div class="reg-step-line"></div>
+        <div class="reg-step">6</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:#aaa;margin-bottom:1.5rem;">
+        <span>Data Akun</span><span>Data Pribadi</span><span>Data Sekolah</span><span>Data Lomba</span><span>Dokumen</span><span>Konfirmasi</span>
+      </div>
+      <div class="reg-section-title">1. DATA AKUN</div>
+      <div class="reg-grid">
+        <div class="reg-form-group"><label class="reg-label">Email* <small style="color:#aaa;font-weight:400;">(untuk login)</small></label><input type="email" class="reg-input" placeholder="email@contoh.com"></div>
+        <div></div>
+        <div class="reg-form-group"><label class="reg-label">Password* <small style="color:#aaa;font-weight:400;">(min. 8 karakter)</small></label><input type="password" class="reg-input" placeholder="••••••••"></div>
+        <div class="reg-form-group"><label class="reg-label">Konfirmasi Password*</label><input type="password" class="reg-input" placeholder="••••••••"></div>
+      </div>
+      <div class="reg-section-title">2. DATA PRIBADI</div>
+      <div class="reg-grid">
+        <div class="reg-form-group" style="grid-column:1/-1;"><label class="reg-label">Nama Lengkap*</label><input type="text" class="reg-input" placeholder="Nama sesuai dokumen"></div>
+        <div class="reg-form-group"><label class="reg-label">NISN*</label><input type="text" class="reg-input" placeholder="0012345678"></div>
+        <div class="reg-form-group"><label class="reg-label">Tempat, Tanggal Lahir*</label><input type="text" class="reg-input" placeholder="Jakarta, 01 Jan 2008"></div>
+        <div class="reg-form-group"><label class="reg-label">Jenis Kelamin*</label><select class="reg-input"><option>Pilih jenis kelamin</option><option>Laki-laki</option><option>Perempuan</option></select></div>
+        <div class="reg-form-group"><label class="reg-label">No HP / WhatsApp*</label><input type="tel" class="reg-input" placeholder="0812xxxxxxxx"></div>
+      </div>
+      <div class="reg-section-title">3. DATA SEKOLAH</div>
+      <div class="reg-grid">
+        <div class="reg-form-group"><label class="reg-label">Nama Sekolah*</label><input type="text" class="reg-input" placeholder="SMA Negeri 1 ..."></div>
+        <div class="reg-form-group"><label class="reg-label">Alamat Sekolah*</label><input type="text" class="reg-input" placeholder="Jl. ..."></div>
+        <div class="reg-form-group"><label class="reg-label">Jenjang Pendidikan*</label><select class="reg-input"><option>Pilih jenjang pendidikan</option><option>SD</option><option>SMP</option><option>SMA/SMK/MA</option></select></div>
+      </div>
+      <div class="reg-section-title">4. DATA LOMBA</div>
+      <p style="font-size:13px;color:#888;margin-bottom:10px;">Pilih Bidang Lomba*</p>
+      <div class="bidang-options" id="bidangOptions">
+        <div class="bidang-opt" onclick="selectBidang(this)">➕ Matematika</div>
+        <div class="bidang-opt" onclick="selectBidang(this)">🌿 IPA</div>
+        <div class="bidang-opt" onclick="selectBidang(this)">⚛️ Fisika</div>
+        <div class="bidang-opt" onclick="selectBidang(this)">🧪 Kimia</div>
+        <div class="bidang-opt" onclick="selectBidang(this)">🌿 Biologi</div>
+        <div class="bidang-opt" onclick="selectBidang(this)">💻 Informatika</div>
+        <div class="bidang-opt" onclick="selectBidang(this)">📈 Ekonomi</div>
+        <div class="bidang-opt" onclick="selectBidang(this)">🌍 Kebumian</div>
+        <div class="bidang-opt" onclick="selectBidang(this)">🔭 Astronomi</div>
+      </div>
+      <div class="reg-section-title" style="margin-top:1.5rem;">5. UPLOAD DOKUMEN*</div>
+      <div class="upload-grid">
+        <div class="upload-box"><div class="upload-icon">☁️</div><p style="font-weight:700;font-size:13px;">Foto Diri (3x4)*</p><small>Format JPG/PNG, Maks. 2MB</small><br><button style="margin-top:8px;padding:6px 14px;border-radius:6px;border:1px solid #ccc;font-size:12px;cursor:pointer;">Pilih File</button></div>
+        <div class="upload-box"><div class="upload-icon">☁️</div><p style="font-weight:700;font-size:13px;">Kartu Pelajar*</p><small>Format JPG/PNG, Maks. 2MB</small><br><button style="margin-top:8px;padding:6px 14px;border-radius:6px;border:1px solid #ccc;font-size:12px;cursor:pointer;">Pilih File</button></div>
+        <div class="upload-box"><div class="upload-icon">☁️</div><p style="font-weight:700;font-size:13px;">Surat Rekomendasi*</p><small>Format PDF, Maks. 2MB</small><br><button style="margin-top:8px;padding:6px 14px;border-radius:6px;border:1px solid #ccc;font-size:12px;cursor:pointer;">Pilih File</button></div>
+      </div>
+      <div class="reg-section-title" style="margin-top:1.5rem;">6. KONFIRMASI</div>
+      <div class="reg-confirm"><input type="checkbox"><label>Saya menyatakan bahwa seluruh data yang diisi benar dan dapat dipertanggungjawabkan</label></div>
+      <div class="reg-buttons">
+        <button class="btn-reg-back" onclick="showPage('beranda')">Batal</button>
+        <button class="btn-reg-next" onclick="showPage('login-peserta')">Selanjutnya →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ADMIN PAGES ========== -->
+<!-- Admin Dashboard -->
+<div class="page" id="page-admin-dashboard">
+  <div class="admin-layout">
+    <div class="sidebar">
+      <div class="sidebar-brand"><div class="sidebar-logo">OSN</div><div class="sidebar-brand-text"><div class="s-title">OSN Admin</div><div class="s-sub">Admin</div></div></div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-link active" onclick="showAdminPage('admin-dashboard')"><span class="s-icon">⊞</span> Dashboard</div>
+        <div class="sidebar-link" onclick="showAdminPage('admin-peserta')"><span class="s-icon">👤</span> Peserta</div>
+        <div class="sidebar-link" onclick="showAdminPage('admin-verifikasi')"><span class="s-icon">✅</span> Verifikasi</div>
+        <div class="sidebar-link" onclick="showAdminPage('admin-sekolah')"><span class="s-icon">🏫</span> Sekolah</div>
+        <div class="sidebar-link" onclick="showAdminPage('admin-pembayaran')"><span class="s-icon">💰</span> Pembayaran</div>
+        <div class="sidebar-link" onclick="showAdminPage('admin-laporan')"><span class="s-icon">📊</span> Laporan</div>
+        <div class="sidebar-link" onclick="showAdminPage('admin-statistik')"><span class="s-icon">📈</span> Statistik</div>
+        <div class="sidebar-link" onclick="showAdminPage('admin-pengumuman')"><span class="s-icon">📢</span> Pengumuman</div>
+        <div class="sidebar-link" onclick="showAdminPage('admin-pengaturan')"><span class="s-icon">⚙️</span> Pengaturan</div>
+        <div class="sidebar-link" onclick="showAdminPage('admin-log')"><span class="s-icon">🖥️</span> Log Aktivitas</div>
+      </nav>
+      <div class="sidebar-logout"><div class="sidebar-link" onclick="showPage('beranda')"><span class="s-icon">🚪</span> Logout</div></div>
+    </div>
+    <div class="admin-main" id="admin-content">
+      <!-- Dashboard content rendered by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ========== PESERTA PAGES ========== -->
+<div class="page" id="page-peserta-dashboard">
+  <div class="peserta-layout">
+    <div class="peserta-sidebar sidebar">
+      <div class="sidebar-brand"><div class="sidebar-logo">OSN</div><div class="sidebar-brand-text"><div class="s-title">OSN Peserta</div><div class="s-sub">Peserta</div></div></div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-link active" onclick="showPesertaPage('peserta-beranda')"><span class="s-icon">⊞</span> Beranda</div>
+        <div class="sidebar-link" onclick="showPesertaPage('peserta-ujian')"><span class="s-icon">📝</span> Ujian</div>
+        <div class="sidebar-link" onclick="showPesertaPage('peserta-hasil')"><span class="s-icon">📋</span> Hasil Ujian</div>
+        <div class="sidebar-link" onclick="showPesertaPage('peserta-pengumuman')"><span class="s-icon">📢</span> Pengumuman</div>
+        <div class="sidebar-link" onclick="showPesertaPage('peserta-profil')"><span class="s-icon">👤</span> Profil</div>
+        <div class="sidebar-link" onclick="showPesertaPage('peserta-panduan')"><span class="s-icon">❓</span> Panduan</div>
+      </nav>
+      <div class="sidebar-logout"><div class="sidebar-link" onclick="showPage('beranda')"><span class="s-icon">🚪</span> Logout</div></div>
+    </div>
+    <div class="peserta-main" id="peserta-content">
+    </div>
+  </div>
+</div>
+
+<!-- ========== SOAL UJIAN PAGE ========== -->
+<div class="soal-page" id="page-soal-ujian">
+  <div class="soal-header">
+    <div class="soal-header-left">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:2px;"><div class="sidebar-logo" style="width:32px;height:32px;font-size:13px;">OSN</div><div class="s-sub" style="font-size:11px;color:rgba(255,255,255,0.5);">Peserta</div></div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-size:14px;font-weight:700;">Mata Pelajaran: <span id="soal-mapel">Matematika</span></div>
+      <div style="font-size:12px;opacity:0.6;margin-top:2px;">WULAN SARI — SMP 1 Ambon</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="timer">
+        <span>⏱</span>
+        <div>
+          <div class="timer-display" id="timer-display">01:29:45</div>
+          <div class="timer-labels"><span>jam</span><span>menit</span><span>detik</span></div>
+        </div>
+      </div>
+      <button style="padding:8px 16px;border-radius:8px;border:1.5px solid rgba(255,255,255,0.3);background:transparent;color:white;font-size:13px;font-weight:600;cursor:pointer;" onclick="showPesertaPage('peserta-ujian')">← Keluar Ujian</button>
+    </div>
+  </div>
+  <div class="soal-body">
+    <div class="soal-main">
+      <div class="soal-card">
+        <div class="soal-num">
+          <span>Soal Nomor <span id="soal-num-display">7</span></span>
+          <button style="padding:6px 14px;border-radius:6px;border:1.5px solid #F39C12;background:transparent;color:#F39C12;font-size:12px;font-weight:700;cursor:pointer;">📌 Tandai Soal</button>
+        </div>
+        <div class="soal-question">
+          Diketahui segitiga ABC siku-siku di B dengan panjang AB = 6 cm dan BC = 8 cm. Titik D adalah titik tengah AC. Berapakah panjang BD?
+        </div>
+        <div class="soal-figure">
+          <svg width="260" height="180" viewBox="0 0 260 180">
+            <polygon points="130,20 20,160 240,160" fill="none" stroke="#333" stroke-width="2"/>
+            <line x1="130" y1="20" x2="130" y2="160" stroke="#555" stroke-width="1.5" stroke-dasharray="4"/>
+            <circle cx="130" cy="160" r="4" fill="#333"/>
+            <rect x="20" y="148" width="14" height="14" fill="none" stroke="#333" stroke-width="1.5"/>
+            <text x="125" y="14" font-size="14" font-weight="bold" fill="#333">A</text>
+            <text x="5" y="168" font-size="14" font-weight="bold" fill="#333">B</text>
+            <text x="244" y="168" font-size="14" font-weight="bold" fill="#333">C</text>
+            <text x="134" y="148" font-size="13" fill="#666">D</text>
+            <circle cx="130" cy="90" r="3" fill="#666"/>
+          </svg>
+        </div>
+        <div class="soal-options" id="soal-options">
+          <div class="soal-option" onclick="selectOption(this)"><div class="soal-radio"></div><span>A.  5 cm</span></div>
+          <div class="soal-option selected" onclick="selectOption(this)"><div class="soal-radio"></div><span>B.  6 cm</span></div>
+          <div class="soal-option" onclick="selectOption(this)"><div class="soal-radio"></div><span>C.  7 cm</span></div>
+          <div class="soal-option" onclick="selectOption(this)"><div class="soal-radio"></div><span>D.  8 cm</span></div>
+          <div class="soal-option" onclick="selectOption(this)"><div class="soal-radio"></div><span>E.  10 cm</span></div>
+        </div>
+        <div class="soal-nav">
+          <button class="btn-prev">← Sebelumnya</button>
+          <button class="btn-next">Selanjutnya →</button>
+        </div>
+      </div>
+    </div>
+    <div class="soal-sidebar">
+      <h3>Navigasi Soal</h3>
+      <div class="soal-legend">
+        <div class="legend-item"><div class="legend-box legend-answered"></div><span>Dijawab</span></div>
+        <div class="legend-item"><div class="legend-box legend-marked"></div><span>Ditandai</span></div>
+        <div class="legend-item"><div class="legend-box legend-unanswered"></div><span>Belum</span></div>
+      </div>
+      <div class="soal-grid" id="soal-nav-grid"></div>
+      <div class="soal-info">
+        <div class="soal-info-row"><span>Jumlah Soal</span><strong>50</strong></div>
+        <div class="soal-info-row"><span>Sudah Dijawab</span><strong style="color:#27AE60;">6</strong></div>
+        <div class="soal-info-row"><span>Belum Dijawab</span><strong style="color:#E74C3C;">43</strong></div>
+        <div class="soal-info-row"><span>Ditandai</span><strong style="color:#F39C12;">1</strong></div>
+      </div>
+      <button class="btn-kumpulkan" onclick="showPesertaPage('peserta-hasil')">✈️ Kumpulkan Ujian</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ========== ROUTING ==========
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.soal-page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + pageId);
+  if (target) {
+    target.classList.add('active');
+    window.scrollTo(0,0);
+  }
+  if (pageId === 'admin-dashboard') {
+    renderAdminContent('admin-dashboard');
+  }
+  if (pageId === 'peserta-dashboard') {
+    renderPesertaContent('peserta-beranda');
+  }
+}
+
+function showAdminPage(contentId) {
+  renderAdminContent(contentId);
+  document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+}
+
+function showPesertaPage(contentId) {
+  if (contentId === 'peserta-soal') {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-soal-ujian').classList.add('active');
+    initSoalGrid();
+    startTimer();
+    return;
+  }
+  renderPesertaContent(contentId);
+  document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+  if (event && event.currentTarget) event.currentTarget.classList.add('active');
+}
+
+// ========== ADMIN CONTENT RENDERER ==========
+function renderAdminContent(page) {
+  const container = document.getElementById('admin-content');
+  const topbar = `
+    <div class="admin-topbar">
+      <div><h1 id="admin-page-title">Dasbor Admin</h1><p>Selamat datang Administrator</p></div>
+      <div class="topbar-actions">
+        <div class="topbar-bell">🔔</div>
+        <div class="topbar-user"><div class="topbar-user-avatar">⚙️</div> Administrator</div>
+      </div>
+    </div>`;
+
+  let content = '';
+  switch(page) {
+    case 'admin-dashboard':
+      content = topbar + `<div class="admin-content">
+        <div class="admin-stat-grid">
+          <div class="admin-stat-card"><div class="admin-stat-icon" style="background:#e8f4fd;">👤</div><div><h3>1.245</h3><p>Total Peserta</p></div></div>
+          <div class="admin-stat-card"><div class="admin-stat-icon" style="background:#e8f8ef;">🏫</div><div><h3>320</h3><p>Total Sekolah</p></div></div>
+          <div class="admin-stat-card"><div class="admin-stat-icon" style="background:#fff8e1;">📚</div><div><h3>8</h3><p>Mata Pelajaran</p></div></div>
+          <div class="admin-stat-card"><div class="admin-stat-icon" style="background:#fdeaea;">📝</div><div><h3>12</h3><p>Ujian Aktif</p></div></div>
+        </div>
+        <div class="admin-grid-3">
+          <div class="admin-card">
+            <div class="admin-card-header"><span class="admin-card-title">Peserta Terbaru</span><span class="admin-card-link">Lihat Semua</span></div>
+            ${['Ahmad Fauzi','Nadya Putri','Rizky Pratama','Dewi Lestari','Bima Arya'].map((n,i)=>
+              `<div class="recent-item"><div class="recent-avatar">${n[0]}${n.split(' ')[1]?.[0]||''}</div><div class="recent-info"><h4>${n}</h4><p>SMA Negeri ${i+1} Jakarta</p></div><div class="recent-date">20 Mei 2026</div></div>`
+            ).join('')}
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-header"><span class="admin-card-title">Ujian Mendatang</span><span class="admin-card-link">Lihat Semua</span></div>
+            ${[['🧪','OSN Kimia Tingkat Provinsi','25 Mei 2026, 08.00–10.00 WIB','#fdeaea'],['⚛️','OSN Fisika Tingkat Provinsi','26 Mei 2026, 08.00–10.00 WIB','#e8f4fd'],['🌿','OSN Biologi Tingkat Provinsi','27 Mei 2026, 08.00–10.00 WIB','#e8f8ef']].map(([ic,n,d,bg])=>
+              `<div class="ujian-item"><div class="ujian-item-icon" style="background:${bg}">${ic}</div><div class="ujian-item-info"><h4>${n}</h4><p>📅 ${d}</p></div><span class="badge-level badge-provinsi">Provinsi</span></div>`
+            ).join('')}
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-header"><span class="admin-card-title">Statistik Peserta per Mapel</span></div>
+            <div class="donut-chart-wrap">
+              <svg width="140" height="140" viewBox="0 0 140 140">
+                <circle cx="70" cy="70" r="55" fill="none" stroke="#3b82f6" stroke-width="22" stroke-dasharray="112 233" stroke-dashoffset="0"/>
+                <circle cx="70" cy="70" r="55" fill="none" stroke="#10b981" stroke-width="22" stroke-dasharray="100 245" stroke-dashoffset="-112"/>
+                <circle cx="70" cy="70" r="55" fill="none" stroke="#8b5cf6" stroke-width="22" stroke-dasharray="95 250" stroke-dashoffset="-212"/>
+                <circle cx="70" cy="70" r="55" fill="none" stroke="#14b8a6" stroke-width="22" stroke-dasharray="87 258" stroke-dashoffset="-307"/>
+                <circle cx="70" cy="70" r="55" fill="none" stroke="#f97316" stroke-width="22" stroke-dasharray="74 271" stroke-dashoffset="-394"/>
+                <circle cx="70" cy="70" r="55" fill="none" stroke="#eab308" stroke-width="22" stroke-dasharray="20 325" stroke-dashoffset="-468"/>
+              </svg>
+            </div>
+            <div class="donut-legend">
+              ${[['#3b82f6','Matematika','2.845'],['#10b981','Fisika','2.560'],['#8b5cf6','Kimia','2.430'],['#14b8a6','Biologi','2.230'],['#f97316','Informatika','1.885'],['#eab308','Astronomi','508']].map(([c,n,v])=>
+                `<div class="donut-legend-item"><div class="donut-legend-dot" style="background:${c}"></div><span style="flex:1;">${n}</span><span style="font-weight:700;color:#1e1b3a;">${v}</span></div>`
+              ).join('')}
+            </div>
+          </div>
+        </div>
+      </div>`;
+      break;
+    case 'admin-peserta':
+      content = topbar.replace('Dasbor Admin','Data Peserta') + `<div class="admin-content">
+        <div class="admin-table-card">
+          <div class="admin-table-header"><div><div class="admin-table-title">Data Peserta</div><div class="admin-table-sub">Kelola semua data peserta</div></div></div>
+          <div class="stat-mini-grid">
+            <div class="stat-mini-card"><span class="stat-mini-icon">👤</span><div><h3>1.245</h3><p>Total Peserta</p></div></div>
+            <div class="stat-mini-card"><span class="stat-mini-icon">👦</span><div><h3>678</h3><p>Laki-laki</p></div></div>
+            <div class="stat-mini-card"><span class="stat-mini-icon">👧</span><div><h3>567</h3><p>Perempuan</p></div></div>
+            <div class="stat-mini-card"><span class="stat-mini-icon">✅</span><div><h3>1.102</h3><p>Terverifikasi</p></div></div>
+          </div>
+          <div class="table-search"><input type="text" placeholder="Cari peserta..."><button class="btn-search">=&gt;&gt;</button></div>
+          <table class="data-table"><thead><tr><th>No</th><th>Asal Sekolah</th><th>Mata Pelajaran</th><th>Status</th><th>Tanggal Daftar</th></tr></thead><tbody>
+            <tr><td>1</td><td>SMA Negeri 1 Jakarta</td><td>Kimia</td><td><span class="status-badge status-verified">Terverifikasi</span></td><td>20 Mei 2026</td></tr>
+            <tr><td>2</td><td>SMA 2 AMBON</td><td>Fisika</td><td><span class="status-badge status-verified">Terverifikasi</span></td><td>20 Mei 2026</td></tr>
+            <tr><td>3</td><td>SMA 5 AMBON</td><td>Matematika</td><td><span class="status-badge status-waiting">Menunggu</span></td><td>21 Mei 2026</td></tr>
+          </tbody></table>
+          <div class="table-pagination"><span>Menampilkan 1–3 dari 1.245 data</span><div class="pagination"><div class="page-btn active">1</div><div class="page-btn">2</div><div class="page-btn">3</div><div class="page-btn">=&gt;</div></div></div>
+        </div></div>`;
+      break;
+    case 'admin-verifikasi':
+      content = topbar.replace('Dasbor Admin','Verifikasi Peserta') + `<div class="admin-content">
+        <div class="admin-table-card">
+          <div class="admin-table-header"><div><div class="admin-table-title">Verifikasi Peserta</div><div class="admin-table-sub">Verifikasi data pendaftaran peserta</div></div></div>
+          <div class="verif-tabs">
+            <button class="verif-tab active">Menunggu Verifikasi (143)</button>
+            <button class="verif-tab">Terverifikasi (1.102)</button>
+            <button class="verif-tab">Ditolak (12)</button>
+          </div>
+          <div class="table-search"><input type="text" placeholder="Cari peserta..."><button class="btn-search">=&gt;&gt;</button></div>
+          <table class="data-table"><thead><tr><th>No</th><th>Nama Peserta</th><th>NISN</th><th>Asal Sekolah</th><th>Status</th></tr></thead><tbody>
+            <tr><td>1</td><td>Risky Pratama</td><td>0008923478</td><td>SMA Negeri 7 Ambon</td><td><span class="status-badge status-waiting">Menunggu</span></td></tr>
+            <tr><td>2</td><td>Siti Aisyah</td><td>0032456982</td><td>SMA 3 Tual</td><td><span class="status-badge status-waiting">Menunggu</span></td></tr>
+            <tr><td>3</td><td>Indah Diana</td><td>0009876531</td><td>SMA 2 Maluku Utara</td><td><span class="status-badge status-waiting">Menunggu</span></td></tr>
+          </tbody></table>
+          <div class="table-pagination"><span>Menampilkan 1–3 dari 143 data</span><div class="pagination"><div class="page-btn active">1</div><div class="page-btn">2</div><div class="page-btn">=&gt;</div></div></div>
+        </div></div>`;
+      break;
+    case 'admin-sekolah':
+      content = topbar.replace('Dasbor Admin','Data Sekolah') + `<div class="admin-content">
+        <div class="admin-table-card">
+          <div class="admin-table-header"><div><div class="admin-table-title">Data Sekolah</div><div class="admin-table-sub">Kelola Data Sekolah yang Terdaftar</div></div></div>
+          <div class="table-search"><input type="text" placeholder="Cari Sekolah..."><button class="btn-search">Cari</button></div>
+          <table class="data-table"><thead><tr><th>No</th><th>Nama Sekolah</th><th>Kota</th><th>Total Peserta</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
+            ${[['SMA Negeri 1 Jakarta','Jakarta','45','aktif'],['SMA Negeri 2 Bandung','Bandung','38','aktif'],['SMA Negeri 3 Surabaya','Surabaya','52','aktif'],['SMA Negeri 1 Yogyakarta','Yogyakarta','41','aktif'],['SMA Negeri 5 Semarang','Semarang','36','nonaktif']].map(([n,k,t,s],i)=>
+              `<tr><td>${i+1}</td><td>${n}</td><td>${k}</td><td>${t}</td><td><span class="status-badge status-${s}">${s==='aktif'?'Aktif':'Nonaktif'}</span></td><td><div class="table-actions"><button class="btn-icon btn-view">👁</button><button class="btn-icon btn-edit">✏️</button><button class="btn-icon btn-del">🗑</button></div></td></tr>`
+            ).join('')}
+          </tbody></table>
+          <div class="table-pagination"><span>Menampilkan 1–5 dari 320 data</span><div class="pagination">${[1,2,3,4,5].map((n,i)=>`<div class="page-btn${i===0?' active':''}">${n}</div>`).join('')}<div class="page-btn">&gt;</div></div></div>
+        </div></div>`;
+      break;
+    case 'admin-pembayaran':
+      content = topbar.replace('Dasbor Admin','Data Pembayaran') + `<div class="admin-content">
+        <div class="admin-table-card">
+          <div class="admin-table-header"><div><div class="admin-table-title">Data Pembayaran</div></div></div>
+          <div class="stat-mini-grid">
+            <div class="stat-mini-card"><span class="stat-mini-icon">💳</span><div><h3>1.246</h3><p>Total Transaksi</p></div></div>
+            <div class="stat-mini-card"><span class="stat-mini-icon">✅</span><div><h3>1.102</h3><p>Lunas</p></div></div>
+            <div class="stat-mini-card"><span class="stat-mini-icon">⏳</span><div><h3>143</h3><p>Belum Lunas</p></div></div>
+            <div class="stat-mini-card"><span class="stat-mini-icon">💵</span><div><h3 style="font-size:16px;">Rp 62,25 Jt</h3><p>Total Pendapatan</p></div></div>
+          </div>
+          <div style="display:flex;gap:8px;padding:1rem 2rem;border-bottom:1px solid #f0f0f0;">
+            <button class="verif-tab active" style="padding:8px 20px;border-radius:8px;border:none;background:#1e1b3a;color:white;font-size:13px;font-weight:600;cursor:pointer;">Semua (1.245)</button>
+            <button class="verif-tab" style="padding:8px 20px;border-radius:8px;border:none;background:transparent;color:#888;font-size:13px;font-weight:600;cursor:pointer;">Lunas (1.102)</button>
+            <button class="verif-tab" style="padding:8px 20px;border-radius:8px;border:none;background:transparent;color:#888;font-size:13px;font-weight:600;cursor:pointer;">Belum Lunas (143)</button>
+            <button class="verif-tab" style="padding:8px 20px;border-radius:8px;border:none;background:transparent;color:#888;font-size:13px;font-weight:600;cursor:pointer;">Gagal (12)</button>
+          </div>
+          <div class="table-search"><input type="text" placeholder="Cari transaksi..."><button class="btn-search">Filter</button></div>
+          <table class="data-table"><thead><tr><th>No</th><th>ID Transaksi</th><th>Nama Peserta</th><th>Nominal</th><th>Metode</th><th>Status</th><th>Tgl Bayar</th><th>Aksi</th></tr></thead><tbody>
+            ${[['TRX240520001','Ahmad Fauzi','Rp 150.000','Transfer','lunas','20 Mei 2026'],['TRX240520002','Nadya Putri','Rp 150.000','e-QRIS','lunas','20 Mei 2026'],['TRX240519003','Rizky Pratama','Rp 150.000','Transfer','belumlunas','-'],['TRX240519004','Dewi Lestari','Rp 150.000','e-QRIS','lunas','19 Mei 2026'],['TRX240518005','Bima Arya','Rp 150.000','Transfer','lunas','18 Mei 2026']].map(([id,n,nom,met,st,tgl],i)=>
+              `<tr><td>${i+1}</td><td style="font-size:12px;color:#888;">${id}</td><td>${n}</td><td>${nom}</td><td>${met}</td><td><span class="status-badge status-${st}">${st==='lunas'?'Lunas':st==='belumlunas'?'Belum Lunas':'Gagal'}</span></td><td>${tgl}</td><td><div class="table-actions"><button class="btn-icon btn-view">👁</button><button class="btn-icon btn-del">🖨</button></div></td></tr>`
+            ).join('')}
+          </tbody></table>
+          <div class="table-pagination"><span>Menampilkan 1–5 dari 1.245 data</span><div class="pagination">${[1,2,3,4,5].map((n,i)=>`<div class="page-btn${i===0?' active':''}">${n}</div>`).join('')}<div class="page-btn">&gt;</div></div></div>
+        </div></div>`;
+      break;
+    case 'admin-laporan':
+      content = topbar.replace('Dasbor Admin','Laporan') + `<div class="admin-content">
+        <div class="laporan-filters">
+          <label style="font-size:13px;font-weight:600;color:#555;">Dari Tanggal</label>
+          <input type="date" class="laporan-input" value="2024-05-01">
+          <label style="font-size:13px;font-weight:600;color:#555;">Sampai Tanggal</label>
+          <input type="date" class="laporan-input" value="2024-05-31">
+          <button class="btn-tampil">Tampilkan</button>
+          <button class="btn-export-pdf">Export PDF</button>
+          <button class="btn-export-excel">Export Excel</button>
+        </div>
+        <div class="laporan-content">
+          <div class="laporan-menu">
+            <div class="laporan-menu-item active">Laporan Pendaftaran</div>
+            <div class="laporan-menu-item">Laporan Pembayaran</div>
+            <div class="laporan-menu-item">Laporan Peserta</div>
+            <div class="laporan-menu-item">Laporan Sekolah</div>
+            <div class="laporan-menu-item">Laporan Ujian</div>
+            <div class="laporan-menu-item">Laporan Prestasi</div>
+          </div>
+          <div class="laporan-result">
+            <h3 style="font-size:16px;font-weight:700;color:#1e1b3a;margin-bottom:1rem;">Ringkasan Laporan Pendaftaran</h3>
+            <div class="laporan-summary-grid">
+              <div class="laporan-summary-card"><h3 style="color:#2E86AB;">1.245</h3><p>Total Pendaftar</p></div>
+              <div class="laporan-summary-card"><h3 style="color:#27AE60;">1.102</h3><p>Terverifikasi</p></div>
+              <div class="laporan-summary-card"><h3 style="color:#F39C12;">143</h3><p>Belum Verifikasi</p></div>
+              <div class="laporan-summary-card"><h3 style="color:#E74C3C;">12</h3><p>Ditolak</p></div>
+            </div>
+            <h4 style="font-size:14px;font-weight:700;color:#1e1b3a;margin-bottom:12px;">Grafik Pendaftaran</h4>
+            <div class="chart-area">
+              <svg class="chart-line-svg" viewBox="0 0 800 200" preserveAspectRatio="none">
+                <defs><linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2E86AB" stop-opacity="0.3"/><stop offset="100%" stop-color="#2E86AB" stop-opacity="0.02"/></linearGradient></defs>
+                <path d="M0,160 L133,140 L266,100 L400,80 L533,50 L666,30 L800,10" fill="none" stroke="#2E86AB" stroke-width="3"/>
+                <path d="M0,160 L133,140 L266,100 L400,80 L533,50 L666,30 L800,10 L800,200 L0,200Z" fill="url(#lineGrad)"/>
+              </svg>
+              <div class="chart-dates"><span>01/05</span><span>06/05</span><span>11/05</span><span>16/05</span><span>21/05</span><span>26/05</span><span>31/05</span></div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+      break;
+    case 'admin-statistik':
+      content = topbar.replace('Dasbor Admin','Statistik') + `<div class="admin-content">
+        <div class="statistik-grid">
+          <div class="statistik-card">
+            <h2>Jumlah Peserta per Mata Pelajaran</h2>
+            <p>Statistik peserta per mata pelajaran</p>
+            <div class="mapel-list">
+              ${[['#3b82f6','Matematika',2845,4.1],['#10b981','Fisika',2560,10.7],['#8b5cf6','Kimia',2430,28.1],['#14b8a6','Biologi',2230,20.7],['#f97316','Informatika',1885,22.0],['#eab308','Astronomi',508,4.1]].map(([c,n,v,p])=>
+                `<div class="mapel-row"><div class="mapel-dot" style="background:${c}"></div><div class="mapel-name">${n}</div><div class="mapel-bar-wrap"><div class="mapel-bar" style="background:${c};width:${v/2845*100}%"></div></div><div class="mapel-count">${v.toLocaleString()} (${p}%)</div></div>`
+              ).join('')}
+            </div>
+            <p style="font-size:12px;color:#aaa;margin-top:1rem;">*Beberapa peserta mengikuti lebih dari 1 mata pelajaran</p>
+          </div>
+          <div>
+            <div class="stat-other-card">
+              <h3>Statistik Lainnya</h3>
+              <div class="stat-other-row"><span>Total Peserta</span><strong>1.245</strong></div>
+              <div class="stat-other-row"><span>Total Sekolah</span><strong>320</strong></div>
+              <div class="stat-other-row"><span>Total Ujian</span><strong>12</strong></div>
+              <div class="stat-other-row"><span>Total Pengumuman</span><strong>28</strong></div>
+            </div>
+            <div class="growth-card">
+              <p style="font-size:13px;color:#888;margin-bottom:6px;">Pertumbuhan Pendaftar</p>
+              <div class="growth-num">15,6%</div>
+              <div class="growth-desc">Dibanding bulan lalu</div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+      break;
+    case 'admin-pengumuman':
+      content = topbar.replace('Dasbor Admin','Pengumuman') + `<div class="admin-content">
+        <div class="admin-table-card pengumuman-admin-table">
+          <div class="admin-table-header">
+            <div><div class="admin-table-title">Pengumuman</div></div>
+            <button class="btn-create">+ Buat Pengumuman</button>
+          </div>
+          <table class="data-table"><thead><tr><th>No</th><th>Judul Pengumuman</th><th>Tanggal</th><th>Ditampilkan</th><th>Aksi</th></tr></thead><tbody>
+            ${[['OSN Kimia Tingkat Provinsi','25 Mei 2026',true],['OSN Fisika Tingkat Provinsi','26 Mei 2026',true],['OSN Biologi Tingkat Provinsi','27 Mei 2026',true],['Informasi Jadwal Ujian OSN','20 Mei 2026',true],['Panduan Teknis Ujian OSN','18 Mei 2026',false]].map(([n,d,on],i)=>
+              `<tr><td>${i+1}</td><td>${n}</td><td>${d}</td><td><label class="toggle-btn"><input type="checkbox" ${on?'checked':''}><span class="toggle-slider"></span></label></td><td><div class="table-actions"><button class="btn-icon btn-view">👁</button><button class="btn-icon btn-edit">✏️</button><button class="btn-icon btn-del">🗑</button></div></td></tr>`
+            ).join('')}
+          </tbody></table>
+          <div class="table-pagination"><span>Menampilkan 1–5 dari 28 data</span><div class="pagination">${[1,2,3,4,5].map((n,i)=>`<div class="page-btn${i===0?' active':''}">${n}</div>`).join('')}<div class="page-btn">&gt;</div></div></div>
+        </div></div>`;
+      break;
+    case 'admin-pengaturan':
+      content = topbar.replace('Dasbor Admin','Pengaturan') + `<div class="admin-content">
+        <div class="pengaturan-layout">
+          <div class="pengaturan-menu">
+            <div class="pengaturan-menu-item active">Profil Admin</div>
+            <div class="pengaturan-menu-item">Pengaturan Aplikasi</div>
+            <div class="pengaturan-menu-item">Pengaturan Ujian</div>
+            <div class="pengaturan-menu-item">Pengaturan Email</div>
+            <div class="pengaturan-menu-item">Backup Data</div>
+            <div class="pengaturan-menu-item">Keamanan</div>
+          </div>
+          <div class="pengaturan-form">
+            <h2>Profil Admin</h2>
+            <div style="display:flex;align-items:center;gap:1.5rem;margin-bottom:2rem;">
+              <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#2E86AB,#1B3A4B);display:flex;align-items:center;justify-content:center;font-size:32px;">⚙️</div>
+              <div><button style="padding:8px 20px;border-radius:8px;border:1.5px solid #e0e0e0;background:white;cursor:pointer;font-size:14px;">Pilih File</button><p style="font-size:12px;color:#aaa;margin-top:4px;">PNG, JPG (maks. 2MB)</p></div>
+            </div>
+            <div class="peng-form-row">
+              <div class="reg-form-group"><label class="reg-label">Nama Lengkap</label><input type="text" class="reg-input" value="Administrator"></div>
+              <div class="reg-form-group"><label class="reg-label">Email</label><input type="email" class="reg-input" value="admin@osn.id"></div>
+              <div class="reg-form-group"><label class="reg-label">No. Telepon</label><input type="tel" class="reg-input" value="0812-3456-7890"></div>
+            </div>
+            <div style="margin-top:1.5rem;text-align:right;"><button class="btn-tampil">Simpan Perubahan</button></div>
+          </div>
+        </div>
+      </div>`;
+      break;
+    case 'admin-log':
+      content = topbar.replace('Dasbor Admin','Log Aktivitas') + `<div class="admin-content">
+        <div class="admin-table-card">
+          <div class="admin-table-header">
+            <div><div class="admin-table-title">Log Aktivitas</div><div class="admin-table-sub">Riwayat aktivitas administrator</div></div>
+            <button class="btn-filter">▼ Filter</button>
+          </div>
+          <div class="table-search"><input type="text" placeholder="Cari aktivitas..."></div>
+          <table class="data-table"><thead><tr><th>No</th><th>Waktu</th><th>Admin</th><th>Aktivitas</th><th>Keterangan</th></tr></thead><tbody>
+            ${[['25 Mei 2026 09:15','Menambah data peserta','Menambah Ahmad Fauzi'],['25 Mei 2026 09:10','Verifikasi peserta','Verifikasi Nadya Putri'],['25 Mei 2026 08:55','Mengubah data sekolah','Edit SMA Negeri 1 Jakarta'],['25 Mei 2026 08:30','Input pembayaran','Konfirmasi TRX240520001'],['25 Mei 2026 08:20','Membuat pengumuman','Pengumuman OSN Kimia']].map(([w,a,k],i)=>
+              `<tr><td>${i+1}</td><td>${w}</td><td>Administrator</td><td>${a}</td><td>${k}</td></tr>`
+            ).join('')}
+          </tbody></table>
+          <div class="table-pagination"><span>Menampilkan 1–5 dari 256 data</span><div class="pagination">${[1,2,3,4,5].map((n,i)=>`<div class="page-btn${i===0?' active':''}">${n}</div>`).join('')}<div class="page-btn">&gt;</div></div></div>
+        </div></div>`;
+      break;
+    default:
+      content = topbar + `<div class="admin-content"><p style="color:#888;">Halaman sedang dalam pengembangan.</p></div>`;
+  }
+  container.innerHTML = content;
+}
+
+// ========== PESERTA CONTENT RENDERER ==========
+function renderPesertaContent(page) {
+  const container = document.getElementById('peserta-content');
+  if (!container) return;
+  const topbar = `
+    <div class="admin-topbar">
+      <div><h1>Dasbor Peserta</h1><p>Selamat datang Peserta</p></div>
+      <div class="topbar-actions">
+        <div class="topbar-bell">🔔</div>
+        <div class="topbar-user"><div class="topbar-user-avatar">👤</div> Peserta 08*****</div>
+      </div>
+    </div>`;
+
+  let content = '';
+  switch(page) {
+    case 'peserta-beranda':
+      content = topbar + `<div class="admin-content">
+        <div class="ujian-grid">
+          <div>
+            <h3 style="font-size:16px;font-weight:700;color:#1e1b3a;margin-bottom:1rem;text-align:center;letter-spacing:2px;">UJIAN TERSEDIA</h3>
+            <div class="ujian-cards">
+              <div class="ujian-card">
+                <div class="ujian-card-icon" style="background:#fdeaea;">🧪</div>
+                <div class="ujian-card-info">
+                  <h3>OSN Kimia</h3>
+                  <div class="ujian-level">Tingkat Provinsi</div>
+                  <div class="ujian-meta"><span>📅 25 Mei 2024</span><span>⏰ 08.00–10.00 WIB</span></div>
+                </div>
+                <button class="btn-mulai" onclick="showPesertaPage('peserta-soal');document.getElementById('soal-mapel').textContent='Kimia'">Mulai Ujian</button>
+              </div>
+              <div class="ujian-card">
+                <div class="ujian-card-icon" style="background:#e8f4fd;">⚛️</div>
+                <div class="ujian-card-info">
+                  <h3>OSN Fisika</h3>
+                  <div class="ujian-level">Tingkat Provinsi</div>
+                  <div class="ujian-meta"><span>📅 26 Mei 2024</span><span>⏰ 08.00–10.00 WIB</span></div>
+                </div>
+                <button class="btn-detail">Lihat Detail</button>
+              </div>
+              <div class="ujian-card">
+                <div class="ujian-card-icon" style="background:#e8f8ef;">🌿</div>
+                <div class="ujian-card-info">
+                  <h3>OSN Biologi</h3>
+                  <div class="ujian-level">Tingkat Provinsi</div>
+                  <div class="ujian-meta"><span>📅 26 Mei 2024</span><span>⏰ 08.00–10.00 WIB</span></div>
+                </div>
+                <button class="btn-detail">Lihat Detail</button>
+              </div>
+            </div>
+          </div>
+          <div class="announce-side">
+            <h3>Pengumuman Terbaru</h3>
+            ${[['📋','Jadwal OSN Tingkat Provinsi 2024','20 Mei 2024'],['📖','Panduan Teknis Pelaksanaan OSN Online','18 Mei 2024'],['📢','Daftar Peserta Lolos ke Tingkat Provinsi','15 Mei 2024']].map(([ic,n,d])=>
+              `<div class="announce-mini-item"><span class="announce-mini-icon">${ic}</span><div><h4>${n}</h4><p>${d}</p></div></div>`
+            ).join('')}
+            <a class="see-all" onclick="showPesertaPage('peserta-pengumuman')">Lihat Semua →</a>
+          </div>
+        </div>
+      </div>`;
+      break;
+    case 'peserta-ujian':
+      content = topbar.replace('Dasbor Peserta','Ujian') + `<div class="admin-content">
+        <div class="ujian-cards">
+          ${[['🧪','OSN Kimia','Tingkat Provinsi','25 Mei 2024','08.00 - 10.00 WIB','#fdeaea',true],['⚛️','OSN Fisika','Tingkat Provinsi','26 Mei 2024','08.00 - 10.00 WIB','#e8f4fd',false],['🌿','OSN Biologi','Tingkat Provinsi','27 Mei 2024','08.00 - 10.00 WIB','#e8f8ef',false]].map(([ic,n,l,d,t,bg,active])=>
+            `<div class="ujian-card"><div class="ujian-card-icon" style="background:${bg}">${ic}</div><div class="ujian-card-info"><h3>${n}</h3><div class="ujian-level">${l}</div><div class="ujian-meta"><span>📅 ${d}</span><span>⏰ ${t}</span></div></div>${active?`<button class="btn-mulai" onclick="showPesertaPage('peserta-soal');document.getElementById('soal-mapel').textContent='${n.replace('OSN ','')}'">Mulai Ujian</button>`:`<button class="btn-detail">Lihat Detail</button>`}</div>`
+          ).join('')}
+        </div>
+      </div>`;
+      break;
+    case 'peserta-hasil':
+      content = topbar.replace('Dasbor Peserta','Hasil Ujian') + `<div class="admin-content">
+        <div class="hasil-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;">
+            <h2 style="font-size:20px;font-weight:800;color:#1e1b3a;">Hasil Ujian</h2>
+            <button class="btn-sertifikat">⬇️ Unduh Sertifikat</button>
+          </div>
+          <div class="hasil-score-wrap">
+            <div class="hasil-medal">🏅</div>
+            <div><div style="display:flex;align-items:baseline;gap:8px;"><div class="hasil-score">85 <span>/ 100</span></div></div><div class="hasil-praise">Selamat! Terus pertahankan prestasimu.</div></div>
+            <div class="hasil-info-box" style="flex:1;">
+              <div class="hasil-info-row"><span>Mata Pelajaran</span><strong>Matematika</strong></div>
+              <div class="hasil-info-row"><span>Tanggal Ujian</span><strong>20 Mei 2025</strong></div>
+              <div class="hasil-info-row"><span>Waktu Mulai</span><strong>09:00:00</strong></div>
+              <div class="hasil-info-row"><span>Waktu Selesai</span><strong>10:30:00</strong></div>
+              <div class="hasil-info-row"><span>Durasi</span><strong>90 menit</strong></div>
+            </div>
+          </div>
+          <div class="hasil-summary-grid">
+            <div class="hasil-summary-card"><div class="hs-icon">✅</div><h3 style="color:#27AE60">42</h3><p>Benar</p></div>
+            <div class="hasil-summary-card"><div class="hs-icon">❌</div><h3 style="color:#E74C3C">6</h3><p>Salah</p></div>
+            <div class="hasil-summary-card"><div class="hs-icon">❓</div><h3 style="color:#888">2</h3><p>Tidak Dijawab</p></div>
+            <div class="hasil-summary-card"><div class="hs-icon">📄</div><h3>85/100</h3><p>Skor</p></div>
+          </div>
+          <div class="hasil-grid">
+            <div>
+              <h4 style="font-size:14px;font-weight:700;color:#1e1b3a;margin-bottom:12px;">Distribusi Jawaban</h4>
+              <div style="display:flex;align-items:center;gap:1.5rem;">
+                <svg width="120" height="120" viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="#27AE60" stroke-width="20" stroke-dasharray="264 347" stroke-dashoffset="0"/>
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="#E74C3C" stroke-width="20" stroke-dasharray="38 573" stroke-dashoffset="-264"/>
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="#888" stroke-width="20" stroke-dasharray="13 598" stroke-dashoffset="-302"/>
+                </svg>
+                <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;">
+                  <div style="display:flex;align-items:center;gap:8px;"><div style="width:10px;height:10px;border-radius:50%;background:#27AE60"></div><span>Benar</span><strong>42 (84%)</strong></div>
+                  <div style="display:flex;align-items:center;gap:8px;"><div style="width:10px;height:10px;border-radius:50%;background:#E74C3C"></div><span>Salah</span><strong>6 (12%)</strong></div>
+                  <div style="display:flex;align-items:center;gap:8px;"><div style="width:10px;height:10px;border-radius:50%;background:#888"></div><span>Tidak Dijawab</span><strong>2 (4%)</strong></div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h4 style="font-size:14px;font-weight:700;color:#1e1b3a;margin-bottom:12px;">Perbandingan Skor (Persentil)</h4>
+              <p style="font-size:13px;color:#888;margin-bottom:8px;">Skor Anda lebih tinggi dari</p>
+              <div style="font-size:32px;font-weight:800;color:#2E86AB;margin-bottom:8px;">72%</div>
+              <p style="font-size:12px;color:#aaa;margin-bottom:12px;">peserta lainnya</p>
+              <div class="percentile-bar-wrap"><div class="percentile-bar" style="width:72%"></div><div class="percentile-dot" style="left:72%"></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:#aaa;margin-top:4px;"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+            </div>
+          </div>
+          <div class="hasil-actions">
+            <button class="btn-pembahasan">Lihat Pembahasan</button>
+            <button class="btn-dashboard-back" onclick="showPesertaPage('peserta-beranda')">Kembali ke Dashboard</button>
+          </div>
+          <div style="text-align:center;margin-top:1rem;font-size:13px;color:#aaa;">✅ Terima kasih telah mengikuti ujian!</div>
+        </div>
+      </div>`;
+      break;
+    case 'peserta-pengumuman':
+      content = topbar.replace('Dasbor Peserta','Pengumuman') + `<div class="admin-content">
+        <div class="peng-peserta-layout">
+          <div class="peng-list">
+            <div class="peng-tabs">
+              <div class="peng-tab active">Semua</div>
+              <div class="peng-tab">Pengumuman</div>
+              <div class="peng-tab">Hasil Ujian</div>
+              <div class="peng-tab">Lainnya</div>
+            </div>
+            <div class="peng-list-item active">
+              <h4>Pengumuman Hasil OSN 2025 Tingkat Kabupaten/Kota<span class="peng-baru">Baru</span></h4>
+              <p>20 Mei 2025</p>
+            </div>
+            <div class="peng-list-item">
+              <h4>Informasi Pelaksanaan OSN 2025 Tingkat Provinsi</h4>
+              <p>10 Mei 2025</p>
+            </div>
+            <div class="peng-list-item">
+              <h4>Panduan Teknis Ujian Online OSN 2025</h4>
+              <p>5 Mei 2025</p>
+            </div>
+            <div class="peng-list-item">
+              <h4>Jadwal Pelaksanaan OSN 2025</h4>
+              <p>1 Mei 2025</p>
+            </div>
+            <div class="peng-list-item">
+              <h4>Pengumuman Pembukaan Pendaftaran OSN 2025</h4>
+              <p>20 April 2025</p>
+            </div>
+          </div>
+          <div class="peng-detail">
+            <h2>Pengumuman Hasil OSN 2025 Tingkat Kabupaten/Kota</h2>
+            <div class="peng-detail-meta"><span>20 Mei 2025</span><span>|</span><span>Pengumuman Hasil Ujian</span></div>
+            <div class="peng-detail-body">
+              <p>Berdasarkan hasil penilaian yang telah dilakukan, berikut adalah daftar peserta yang dinyatakan LULUS ke tahap OSN Tingkat Provinsi.</p>
+              <br><h3 style="font-size:15px;font-weight:700;color:#1e1b3a;margin-bottom:10px;">Daftar Peserta Lolos</h3>
+              <table class="peserta-table">
+                <thead><tr><th>No</th><th>Nama Peserta</th><th>Asal Sekolah</th><th>Nilai</th><th>Keterangan</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>Andi Wijaya</td><td>SMPN 1 Bandung</td><td>85</td><td><span style="color:#27AE60;font-weight:700;">Lolos</span></td></tr>
+                  <tr><td>2</td><td>Siti Aisyah</td><td>SMPN 2 Bandung</td><td>82</td><td><span style="color:#27AE60;font-weight:700;">Lolos</span></td></tr>
+                  <tr><td>3</td><td>Rafi Ramadhan</td><td>SMPN 3 Bandung</td><td>80</td><td><span style="color:#27AE60;font-weight:700;">Lolos</span></td></tr>
+                  <tr><td>4</td><td>Dinda Putri</td><td>SMPN 1 Cimahi</td><td>78</td><td><span style="color:#27AE60;font-weight:700;">Lolos</span></td></tr>
+                  <tr><td>5</td><td>Bima Pratama</td><td>SMPN 2 Cimahi</td><td>76</td><td><span style="color:#27AE60;font-weight:700;">Lolos</span></td></tr>
+                </tbody>
+              </table>
+              <a style="color:#2E86AB;font-size:13px;cursor:pointer;">Lihat Selengkapnya</a>
+            </div>
+            <div class="peng-attachments">
+              <h3>Lampiran</h3>
+              <div class="attachment-item">
+                <div class="attachment-item-info"><span class="attachment-icon">📄</span><div><div class="attachment-name">Hasil_OSN_2025_KabupatenKota.pdf</div><div class="attachment-size">PDF • 245 KB</div></div></div>
+                <button class="btn-unduh">⬇️ Unduh</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+      break;
+    case 'peserta-profil':
+      content = topbar.replace('Dasbor Peserta','Profil') + `<div class="admin-content">
+        <div class="profil-card">
+          <h2 style="font-size:18px;font-weight:800;color:#1e1b3a;margin-bottom:1.5rem;">Profil Saya</h2>
+          <div class="profil-header">
+            <div class="profil-avatar-wrap">
+              <div class="profil-avatar">🙂</div>
+              <button class="edit-foto">Edit Foto</button>
+            </div>
+            <div class="profil-data">
+              <div class="profil-data-row">
+                <div class="profil-data-item"><label>Nama Lengkap</label><p>Andi Wijaya</p></div>
+                <div class="profil-data-item"><label>Email</label><p>andiwijaya@gmail.com <span class="verified-badge">✓ Terverifikasi</span></p></div>
+              </div>
+              <div class="profil-data-row">
+                <div class="profil-data-item"><label>Nomor HP</label><p>0812-3456-7890 <span class="verified-badge">✓ Terverifikasi</span></p></div>
+                <div class="profil-data-item"><label>Asal Sekolah</label><p>SMPN 1 Bandung</p></div>
+              </div>
+              <div class="profil-data-row">
+                <div class="profil-data-item"><label>Kelas</label><p>IX (Sembilan)</p></div>
+                <div class="profil-data-item"><label>Tanggal Lahir</label><p>12 Mei 2009</p></div>
+              </div>
+              <div class="profil-data-row">
+                <div class="profil-data-item"><label>Jenis Kelamin</label><p>Laki-laki</p></div>
+                <div class="profil-data-item"><label>Bidang Olimpiade</label><p>Matematika</p></div>
+              </div>
+              <div class="profil-data-row">
+                <div class="profil-data-item"><label>Status Akun</label><p style="color:#27AE60;font-weight:700;">Aktif</p></div>
+              </div>
+            </div>
+            <div style="min-width:240px;">
+              <h3 style="font-size:15px;font-weight:700;color:#1e1b3a;margin-bottom:1rem;">Riwayat Ujian</h3>
+              <div class="riwayat-wrap">
+                <div class="riwayat-item"><div class="riwayat-info"><h4>OSN 2025 Tingkat Kabupaten/Kota</h4><p>20 Mei 2025</p></div><span class="riwayat-badge-done">Selesai</span></div>
+                <div class="riwayat-item"><div class="riwayat-info"><h4>OSN 2024 Tingkat Kabupaten/Kota</h4><p>15 Mei 2024</p></div><span class="riwayat-badge-done">Selesai</span></div>
+                <div class="riwayat-item"><div class="riwayat-info"><h4>Try Out OSN 2025</h4><p>10 April 2025</p></div><span class="riwayat-badge-done">Selesai</span></div>
+              </div>
+              <a style="display:block;text-align:center;margin-top:10px;font-size:13px;color:#2E86AB;cursor:pointer;">Lihat Semua</a>
+            </div>
+          </div>
+          <div class="profil-setting-grid">
+            <div class="profil-setting-item"><div class="profil-setting-icon">👤</div><div><h4>Edit Profil</h4><p>Perbarui informasi profil Anda</p></div><span style="margin-left:auto;color:#aaa;">›</span></div>
+            <div class="profil-setting-item"><div class="profil-setting-icon">🔒</div><div><h4>Ubah Password</h4><p>Ganti password akun Anda</p></div><span style="margin-left:auto;color:#aaa;">›</span></div>
+          </div>
+        </div>
+      </div>`;
+      break;
+    case 'peserta-panduan':
+      content = topbar.replace('Dasbor Peserta','Panduan & Bantuan') + `<div class="admin-content">
+        <div>
+          <div style="background:white;border-radius:14px;padding:1.5rem;box-shadow:0 2px 12px rgba(0,0,0,0.06);margin-bottom:1.5rem;">
+            <h2 style="font-size:18px;font-weight:800;color:#1e1b3a;margin-bottom:4px;">Bantuan & Panduan Peserta</h2>
+            <p style="font-size:13px;color:#888;margin-bottom:1.5rem;">Pusat bantuan, panduan, dan dukungan untuk peserta OSN</p>
+            <div class="search-bantuan"><input type="text" placeholder="Cari pertanyaan atau topik bantuan..."></div>
+            <div class="bantuan-grid">
+              ${[['👤','Akun & Login','Masalah akun, login, dan keamanan'],['📝','Pendaftaran','Informasi seputar pendaftaran OSN'],['📖','Ujian','Panduan dan aturan mengerjakan ujian'],['💳','Pembayaran','Informasi pembayaran dan konfirmasi'],['🏅','Hasil & Sertifikat','Hasil ujian dan sertifikat']].map(([ic,n,d])=>
+                `<div class="bantuan-card"><div class="bantuan-card-icon">${ic}</div><h4>${n}</h4><p>${d}</p></div>`
+              ).join('')}
+            </div>
+          </div>
+          <div class="bantuan-content-grid">
+            <div class="bantuan-section">
+              <h3>📖 Panduan Ujian</h3>
+              ${[['Cara Mulai Ujian','Klik tombol "Mulai Ujian" pada jadwal yang tersedia.'],['Cara Menjawab Soal','Pilih jawaban yang benar dengan mengklik opsi A, B, C, D, atau E.'],['Cara Pindah Soal','Gunakan tombol "Sebelumnya" atau "Selanjutnya".'],['Cara Tandai Soal','Klik ikon "Tandai" jika ragu, soal dapat ditinjau kembali.'],['Cara Submit Ujian','Klik "Kumpulkan Ujian" dan konfirmasi untuk mengakhiri.'],['Timer Ujian','Waktu berjalan otomatis dan tidak dapat dihentikan.']].map(([h,p],i)=>
+                `<div class="panduan-step"><div class="panduan-step-num">${i+1}</div><div class="panduan-step-text"><h4>${h}</h4><p>${p}</p></div></div>`
+              ).join('')}
+            </div>
+            <div>
+              <div class="bantuan-section" style="margin-bottom:1.5rem;">
+                <h3>⚠️ Aturan & Ketentuan Ujian</h3>
+                ${[['🚫','Tidak diperbolehkan keluar dari tab atau halaman ujian.'],['🚫','Tidak diperbolehkan menyontek atau bekerja sama.'],['⏱','Waktu ujian tidak dapat dihentikan atau dijeda.'],['💾','Jawaban akan tersimpan otomatis setiap perubahan.'],['📤','Ujian akan otomatis dikumpulkan saat waktu habis.'],['⛔','Pelanggaran aturan dapat menyebabkan diskualifikasi.']].map(([ic,t])=>
+                  `<div class="aturan-item"><span class="aturan-icon">${ic}</span><span>${t}</span></div>`
+                ).join('')}
+              </div>
+              <div class="bantuan-section">
+                <h3>❓ FAQ</h3>
+                ${[['Kenapa saya tidak bisa login?','Pastikan email dan password benar. Reset password melalui halaman login jika lupa.'],['Bagaimana jika internet terputus saat ujian?','Jawaban tersimpan otomatis. Segera hubungi panitia jika terjadi masalah teknis.'],['Apakah jawaban saya tersimpan otomatis?','Ya, setiap perubahan jawaban langsung tersimpan ke server.'],['Kapan hasil ujian akan diumumkan?','Hasil dapat dilihat langsung setelah ujian selesai.'],['Bagaimana jika saya lupa password?','Gunakan fitur "Forgot Password" di halaman login.']].map(([q,a],i)=>
+                  `<div class="faq-item" id="faq${i}"><div class="faq-question" onclick="toggleFaq(${i})">${q} <span>▼</span></div><div class="faq-answer">${a}</div></div>`
+                ).join('')}
+              </div>
+            </div>
+            <div>
+              <div class="kontak-panitia" style="margin-bottom:1.5rem;">
+                <h3>💬 Hubungi Panitia</h3>
+                <div class="kontak-p-item"><span class="kontak-p-icon">📧</span><div><div style="font-weight:600;font-size:13px;">Email</div><div style="font-size:13px;color:#888;">support@osn.id</div></div></div>
+                <div class="kontak-p-item"><span class="kontak-p-icon">📱</span><div><div style="font-weight:600;font-size:13px;">WhatsApp</div><div style="font-size:13px;color:#888;">0812-3456-7890</div></div></div>
+                <div class="kontak-p-item"><span class="kontak-p-icon">🕐</span><div><div style="font-weight:600;font-size:13px;">Jam Operasional</div><div style="font-size:13px;color:#888;">Senin – Jumat (08.00 – 16.00 WIB)</div></div></div>
+                <div style="display:flex;gap:8px;margin-top:1rem;">
+                  <button class="btn-chat">💬 Chat Admin</button>
+                  <button class="btn-kirim">✉️ Kirim Pesan</button>
+                </div>
+              </div>
+              <div class="laporkan-section">
+                <h3>⚠️ Laporkan Masalah</h3>
+                <p style="font-size:13px;color:#888;margin-bottom:12px;">Sampaikan masalah yang Anda alami, tim kami akan segera membantu.</p>
+                <select class="laporkan-select"><option>Pilih jenis masalah</option><option>Masalah Login</option><option>Masalah Ujian</option><option>Masalah Pembayaran</option><option>Lainnya</option></select>
+                <textarea class="laporkan-textarea" placeholder="Jelaskan masalah yang Anda alami..."></textarea>
+                <div style="margin-bottom:10px;font-size:13px;color:#555;">Upload Screenshot (Opsional): <input type="file" style="font-size:12px;"></div>
+                <button class="btn-kirim-laporan">Kirim Laporan</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+      break;
+    default:
+      content = topbar + `<div class="admin-content"><p style="color:#888;">Halaman sedang dalam pengembangan.</p></div>`;
+  }
+  container.innerHTML = content;
+}
+
+// ========== SOAL GRID ==========
+function initSoalGrid() {
+  const grid = document.getElementById('soal-nav-grid');
+  if (!grid) return;
+  const answered = [1,2,3,4,5,6];
+  const marked = [7];
+  const current = 7;
+  let html = '';
+  for(let i=1;i<=25;i++) {
+    let cls = '';
+    if(i===current) cls = 'current';
+    else if(marked.includes(i)) cls = 'marked';
+    else if(answered.includes(i)) cls = 'answered';
+    html += `<button class="soal-btn ${cls}" onclick="goToSoal(${i})">${i}</button>`;
+  }
+  grid.innerHTML = html;
+}
+
+function goToSoal(n) {
+  document.getElementById('soal-num-display').textContent = n;
+  document.querySelectorAll('.soal-btn').forEach((b,i) => {
+    b.classList.remove('current');
+    if(i+1 === n) b.classList.add('current');
+  });
+}
+
+function selectOption(el) {
+  document.querySelectorAll('.soal-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// ========== TIMER ==========
+let timerInterval;
+function startTimer() {
+  clearInterval(timerInterval);
+  let total = 5385; // 1h 29m 45s
+  const display = document.getElementById('timer-display');
+  timerInterval = setInterval(() => {
+    if(total <= 0) { clearInterval(timerInterval); return; }
+    total--;
+    const h = Math.floor(total/3600);
+    const m = Math.floor((total%3600)/60);
+    const s = total%60;
+    if(display) display.textContent = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  }, 1000);
+}
+
+// ========== BIDANG SELECT ==========
+function selectBidang(el) {
+  document.querySelectorAll('.bidang-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// ========== FAQ TOGGLE ==========
+function toggleFaq(i) {
+  const item = document.getElementById('faq'+i);
+  if(item) item.classList.toggle('open');
+}
+
+// ========== INIT ==========
+renderAdminContent('admin-dashboard');
+renderPesertaContent('peserta-beranda');
+</script>
+</body>
+</html>
